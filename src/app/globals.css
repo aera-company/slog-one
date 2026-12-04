@@ -1,0 +1,393 @@
+@import "tailwindcss";
+
+/* ============================================================
+   SLOG ONE · design tokens
+   Cores de marca: manual SLOG CLEAN SERVICES (Pantone 2728 C / 165 C).
+   Navy, carbon, white e titanium: tokens conceituais de apoio (master §06).
+   Cada capítulo escolhe um tema (.theme-dark / .theme-light / .theme-blue)
+   que redefine as variáveis semânticas abaixo.
+   ============================================================ */
+:root {
+  --slog-blue: #002cbc;
+  --slog-orange: #ff6a00;
+  --ink: #111418;
+  --navy: #071426;
+  --carbon: #161b22;
+  --industrial-white: #f4f5f6;
+  --titanium: #929da8;
+
+  /* semânticas (padrão = claro) */
+  --background: var(--industrial-white);
+  --foreground: var(--ink);
+  --muted: #535e6a;
+  --line: rgba(17, 20, 24, 0.12);
+  --line-strong: rgba(17, 20, 24, 0.3);
+  --surface: #ffffff;
+  --surface-2: #e9ecef;
+  --accent: var(--slog-blue);
+  --accent-text: var(--slog-blue);
+  --on-accent: #ffffff;
+  --focus: var(--slog-blue);
+  --ok: #0f7a4f;
+  --warn: #9a5b00;
+  --alert: #b42318;
+}
+
+.theme-light {
+  --background: var(--industrial-white);
+  --foreground: var(--ink);
+  --muted: #535e6a;
+  --line: rgba(17, 20, 24, 0.12);
+  --line-strong: rgba(17, 20, 24, 0.3);
+  --surface: #ffffff;
+  --surface-2: #e9ecef;
+  --accent: var(--slog-blue);
+  --accent-text: var(--slog-blue);
+  --on-accent: #ffffff;
+  --focus: var(--slog-blue);
+  --ok: #0f7a4f;
+  --warn: #9a5b00;
+  --alert: #b42318;
+}
+
+.theme-white {
+  --background: #ffffff;
+  --foreground: var(--ink);
+  --muted: #535e6a;
+  --line: rgba(17, 20, 24, 0.12);
+  --line-strong: rgba(17, 20, 24, 0.3);
+  --surface: var(--industrial-white);
+  --surface-2: #e4e8eb;
+  --accent: var(--slog-blue);
+  --accent-text: var(--slog-blue);
+  --on-accent: #ffffff;
+  --focus: var(--slog-blue);
+  --ok: #0f7a4f;
+  --warn: #9a5b00;
+  --alert: #b42318;
+}
+
+/* Bloco laranja da marca: texto em tinta escura (contraste ~8:1). */
+.theme-orange {
+  --background: var(--slog-orange);
+  --foreground: var(--ink);
+  --muted: rgba(17, 20, 24, 0.78);
+  --line: rgba(17, 20, 24, 0.22);
+  --line-strong: rgba(17, 20, 24, 0.5);
+  --surface: rgba(255, 255, 255, 0.18);
+  --surface-2: rgba(255, 255, 255, 0.3);
+  --accent: var(--ink);
+  --accent-text: var(--ink);
+  --on-accent: #ffffff;
+  --focus: var(--ink);
+  --ok: #0b4f33;
+  --warn: var(--ink);
+  --alert: #7a1810;
+}
+
+.theme-blue {
+  --background: var(--slog-blue);
+  --foreground: #ffffff;
+  --muted: rgba(255, 255, 255, 0.8);
+  --line: rgba(255, 255, 255, 0.22);
+  --line-strong: rgba(255, 255, 255, 0.5);
+  --surface: rgba(255, 255, 255, 0.08);
+  --surface-2: rgba(255, 255, 255, 0.16);
+  --accent: var(--slog-orange);
+  --accent-text: #ffffff;
+  --on-accent: var(--ink);
+  --focus: #ffffff;
+  --ok: #7cf0bd;
+  --warn: #ffd08a;
+  --alert: #ffb4b4;
+}
+
+/* Tinta: só para legendas sobre foto e o placeholder de mídia. */
+.theme-dark {
+  --background: var(--ink);
+  --foreground: #f1f3f5;
+  --muted: #b3bcc6;
+  --line: rgba(255, 255, 255, 0.18);
+  --line-strong: rgba(255, 255, 255, 0.4);
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-2: rgba(255, 255, 255, 0.12);
+  --accent: var(--slog-orange);
+  --accent-text: #ff8a40;
+  --on-accent: var(--ink);
+  --focus: var(--slog-orange);
+  --ok: #3ccf91;
+  --warn: #ffb547;
+  --alert: #ff7b7b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-on-accent: var(--on-accent);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-alert: var(--alert);
+  --color-slog-blue: var(--slog-blue);
+  --color-slog-orange: var(--slog-orange);
+  --color-navy: var(--navy);
+  --color-carbon: var(--carbon);
+  --color-ink: var(--ink);
+  --color-titanium: var(--titanium);
+  --color-industrial-white: var(--industrial-white);
+  --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-archivo);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  background: var(--industrial-white);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+  /* clip (não hidden): mantém position: sticky funcionando nas cenas presas */
+  overflow-x: clip;
+}
+
+/* Itens de grid podem encolher: tabelas largas rolam dentro de .scroll-x
+   em vez de alargar a página no mobile. */
+@layer base {
+  :where(.grid) > * {
+    min-width: 0;
+  }
+}
+
+/* Âncoras não ficam escondidas sob o header fixo. */
+section[id] {
+  scroll-margin-top: 64px;
+}
+
+::selection {
+  background: var(--slog-orange);
+  color: var(--ink);
+}
+
+/* Display: Archivo largo e pesado, eco do logotipo (Kinn Black). */
+.font-display {
+  font-family: var(--font-archivo), var(--font-geist-sans), system-ui, sans-serif;
+  font-stretch: 112%;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+:where(a, button, [role="button"], input, textarea, select, summary):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+a,
+button,
+[role="button"],
+summary {
+  touch-action: manipulation;
+}
+
+@layer components {
+/* Microlabel técnico: mono, caixa alta contida (≤ 0.08em). */
+.label-mono {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Grade técnica discreta para fundos de capítulos escuros. */
+.blueprint-grid {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: -1px -1px;
+}
+
+/* Campos de formulário coerentes com o tema. */
+.field {
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--foreground);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.field::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+select.field {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    calc(100% - 16px) 52%,
+    calc(100% - 11px) 52%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 32px;
+}
+.theme-light select.field option,
+select.field option {
+  color: #161b22;
+  background: #ffffff;
+}
+
+/* Linha de cota (assinatura visual "desenho técnico"). */
+.dim-line {
+  position: relative;
+  height: 1px;
+  background: var(--line-strong);
+}
+.dim-line::before,
+.dim-line::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  width: 1px;
+  height: 9px;
+  background: var(--line-strong);
+}
+.dim-line::before {
+  left: 0;
+}
+.dim-line::after {
+  right: 0;
+}
+}
+
+/* Desenho de linha progressivo (hero). Sem animação em reduced motion. */
+@keyframes draw-line {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.draw {
+  stroke-dasharray: var(--len, 2400);
+  stroke-dashoffset: var(--len, 2400);
+  animation: draw-line 2.6s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes fade-in {
+  /* usa `translate` (e não transform) para não brigar com o parallax do Framer */
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+.fade-in {
+  opacity: 0;
+  animation: fade-in 0.9s ease-out forwards;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 2.4s ease-in-out infinite;
+}
+
+/* Barra de rolagem horizontal discreta em tabelas largas. */
+.scroll-x {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+/* Diálogo nativo */
+dialog::backdrop {
+  background: rgba(17, 20, 24, 0.6);
+}
+
+/* Trilho horizontal nativo (mobile / movimento reduzido). */
+.snap-track {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.snap-track::-webkit-scrollbar {
+  display: none;
+}
+.snap-track > * {
+  scroll-snap-align: start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .draw {
+    stroke-dashoffset: 0;
+  }
+  .fade-in {
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+   IMPRESSÃO · versão de reunião
+   Com html.print-meeting, só o resumo de Discovery + Data Room sai no papel.
+   ============================================================ */
+.print-only {
+  display: none;
+}
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  html.print-meeting body * {
+    visibility: hidden;
+  }
+  html.print-meeting .print-only,
+  html.print-meeting .print-only * {
+    visibility: visible;
+  }
+  html.print-meeting .print-only {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    color: #000;
+    font-size: 11pt;
+  }
+  .no-print,
+  header[data-site-header] {
+    display: none !important;
+  }
+}
