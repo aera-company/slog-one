@@ -1,4 +1,7 @@
+"use client";
+
 import type { ReactNode } from "react";
+import { useInView } from "@/components/v02/motion";
 
 /* Peças base da V02: acento tipográfico, cabeçalho de seção e marcadores. */
 export function Accent({ children }: { children: ReactNode }) {
@@ -25,22 +28,37 @@ export function SectionHead({
   title,
   lead,
   className = "",
+  size = "lg",
 }: {
   n: string;
   label: string;
   title: ReactNode;
   lead?: ReactNode;
   className?: string;
+  /** "xl" para capítulos em que a tipografia é a composição */
+  size?: "lg" | "xl";
 }) {
+  const [ref, seen] = useInView<HTMLElement>();
   return (
-    <header className={`flex flex-col gap-6 ${className}`}>
-      <p className="v2-mono flex items-center gap-3 text-xs text-muted">
+    <header ref={ref} className={`flex flex-col gap-6 ${seen ? "is-in" : ""} ${className}`}>
+      <p className="v3-fade v2-mono flex items-center gap-3 text-xs text-muted">
         <span className="text-foreground">{n}</span>
         <span aria-hidden className="h-px w-8 bg-line-strong" />
         {label}
       </p>
-      <h2 className="max-w-[18ch] text-balance text-[clamp(2.2rem,4.9vw,4.5rem)] font-light leading-[1] tracking-[-0.035em]">{title}</h2>
-      {lead && <p className="max-w-[56ch] text-pretty text-lg leading-relaxed text-muted">{lead}</p>}
+      <h2
+        className={`v3-mask text-balance font-light tracking-[-0.04em] ${
+          size === "xl" ? "max-w-[15ch] text-[clamp(2.6rem,6.6vw,6.6rem)] leading-[0.96]" : "max-w-[18ch] text-[clamp(2.2rem,4.9vw,4.5rem)] leading-[1]"
+        }`}
+        style={{ "--d": "0.08s" } as React.CSSProperties}
+      >
+        <span>{title}</span>
+      </h2>
+      {lead && (
+        <p className="v3-fade max-w-[56ch] text-pretty text-lg leading-relaxed text-muted" style={{ "--d": "0.35s" } as React.CSSProperties}>
+          {lead}
+        </p>
+      )}
     </header>
   );
 }

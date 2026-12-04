@@ -54,7 +54,7 @@ export function Signature() {
 
   const shown = reduced ? 0.86 : p;
   const d = pinned ? dockProgress(shown) : 0;
-  const bg = `rgb(${mix(32, 231, d)}, ${mix(34, 231, d)}, ${mix(33, 227, d)})`;
+  const bg = `rgb(${mix(7, 233, d)}, ${mix(20, 235, d)}, ${mix(38, 238, d)})`;
 
   return (
     <section ref={ref} data-v2-immersive={pinned ? "" : undefined} aria-label="Assinatura SLOG ONE" className="relative" style={{ height: pinned ? "250svh" : undefined, background: bg }}>

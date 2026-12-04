@@ -57,7 +57,7 @@ export function V2Header() {
       className={`no-print fixed inset-x-0 top-0 z-40 transition-[translate,opacity] duration-300 ${visible ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-full opacity-0"}`}
       inert={!visible}
     >
-      <div className="border-b border-[rgba(32,34,33,.12)] bg-[#f5f5f2]/90 text-[#202221] backdrop-blur-md">
+      <div className="border-b border-[rgba(22,27,34,.12)] bg-[#f4f5f6]/90 text-[#161b22] backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-6 px-5 md:px-10">
           <a href="#inicio" className="flex shrink-0 items-center gap-3" aria-label="SLOG ONE, voltar ao início">
             <Image src="/brand/slog-symbol-color.svg" alt="" width={24} height={24} />
@@ -72,10 +72,10 @@ export function V2Header() {
                   key={l.id}
                   href={`#${l.id}`}
                   aria-current={on ? "true" : undefined}
-                  className={`relative flex h-11 items-center rounded-full px-3 text-[13px] transition-colors ${on ? "text-[#202221]" : "text-[#6b6f6c] hover:text-[#202221]"}`}
+                  className={`relative flex h-11 items-center rounded-full px-3 text-[13px] transition-colors ${on ? "text-[#161b22]" : "text-[#636b75] hover:text-[#161b22]"}`}
                 >
                   {l.label}
-                  <span aria-hidden className={`absolute inset-x-3 bottom-[7px] h-px origin-left bg-[#ff5c00] transition-transform duration-300 ${on ? "scale-x-100" : "scale-x-0"}`} />
+                  <span aria-hidden className={`absolute inset-x-3 bottom-[7px] h-px origin-left bg-[#ff6000] transition-transform duration-300 ${on ? "scale-x-100" : "scale-x-0"}`} />
                 </a>
               );
             })}
@@ -86,7 +86,7 @@ export function V2Header() {
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="v2-menu"
-            className="ml-auto flex h-11 items-center gap-3 rounded-full border border-[rgba(32,34,33,.2)] px-4 text-[13px] lg:hidden"
+            className="ml-auto flex h-11 items-center gap-3 rounded-full border border-[rgba(22,27,34,.2)] px-4 text-[13px] lg:hidden"
           >
             {current ? current.label : "Seções"}
             <span aria-hidden className="flex flex-col gap-[3px]">
@@ -97,12 +97,12 @@ export function V2Header() {
         </div>
 
         {open && (
-          <nav id="v2-menu" aria-label="Seções" className="v2-panel-in border-t border-[rgba(32,34,33,.12)] px-5 py-3 lg:hidden">
+          <nav id="v2-menu" aria-label="Seções" className="v2-panel-in border-t border-[rgba(22,27,34,.12)] px-5 py-3 lg:hidden">
             <ul className="flex flex-col">
               {LINKS.map((l, i) => (
                 <li key={l.id}>
-                  <a href={`#${l.id}`} onClick={() => setOpen(false)} className="flex min-h-12 items-center gap-4 border-b border-[rgba(32,34,33,.08)] text-[17px]">
-                    <span className="v2-mono text-[11px] text-[#6b6f6c]">{String(i + 1).padStart(2, "0")}</span>
+                  <a href={`#${l.id}`} onClick={() => setOpen(false)} className="flex min-h-12 items-center gap-4 border-b border-[rgba(22,27,34,.08)] text-[17px]">
+                    <span className="v2-mono text-[11px] text-[#636b75]">{String(i + 1).padStart(2, "0")}</span>
                     {l.label}
                   </a>
                 </li>

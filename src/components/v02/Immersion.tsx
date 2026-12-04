@@ -9,6 +9,7 @@ import { DataRoom } from "@/components/sections/DataRoom";
 import { DEPARTMENTS, DISCOVERY_QUESTIONS } from "@/data/discovery";
 import { useMeetingSession } from "@/lib/useMeetingSession";
 import { dataroomProgress, discoveryProgress } from "@/lib/session";
+import { useInView } from "@/components/v02/motion";
 
 /* ============================================================
    06 · IMERSÃO ESTRATÉGICA
@@ -44,8 +45,8 @@ function Ring({ pct }: { pct: number }) {
   const c = 2 * Math.PI * r;
   return (
     <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden className="-rotate-90">
-      <circle cx="22" cy="22" r={r} fill="none" stroke="var(--line-strong)" strokeWidth="2" opacity="0.5" />
-      <circle cx="22" cy="22" r={r} fill="none" stroke="#ff5c00" strokeWidth="2.5" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - pct / 100)} style={{ transition: "stroke-dashoffset .5s ease" }} />
+      <circle cx="22" cy="22" r={r} fill="none" stroke="#c4c9cf" strokeWidth="2" opacity="0.7" />
+      <circle cx="22" cy="22" r={r} fill="none" stroke="#ff6000" strokeWidth="2.5" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - pct / 100)} style={{ transition: "stroke-dashoffset .5s ease" }} />
     </svg>
   );
 }
@@ -55,6 +56,7 @@ export function Immersion() {
   const [ws, setWs] = useState<string | null>(null);
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
+  const [gridRef, seen] = useInView<HTMLUListElement>();
   const d = discoveryProgress(session);
   const r = dataroomProgress(session);
 
@@ -69,8 +71,9 @@ export function Immersion() {
   const current = DEPARTMENTS.find((x) => x.id === ws);
 
   return (
-    <section id="imersao" aria-labelledby="imersao-title" className="theme-white bg-background text-foreground">
-      <div className="mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-32">
+    <section id="imersao" aria-labelledby="imersao-title" className="theme-cobalt relative overflow-clip bg-background text-foreground">
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_60%_at_10%_0%,rgba(255,255,255,.12),transparent_60%)]" />
+      <div className="relative mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-32">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <SectionHead
             className="lg:col-span-7"
@@ -83,15 +86,15 @@ export function Immersion() {
             }
             lead="O sistema será construído a partir da operação real. A imersão percorre cada departamento para registrar processos, responsáveis e materiais de referência."
           />
-          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[20px] border border-line bg-line lg:col-span-5" aria-live="polite">
-            <div className="bg-[#fbfbf9] p-5">
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[20px] border border-line bg-line backdrop-blur-sm lg:col-span-5" aria-live="polite">
+            <div className="bg-white/[0.06] p-5">
               <dt className="v2-mono text-[11px] text-muted">Tópicos registrados</dt>
               <dd className="mt-2 text-[40px] font-light leading-none tracking-[-0.04em] tabular-nums">
                 {d.done}
                 <span className="text-xl text-muted"> / {d.total}</span>
               </dd>
             </div>
-            <div className="bg-[#fbfbf9] p-5">
+            <div className="bg-white/[0.06] p-5">
               <dt className="v2-mono text-[11px] text-muted">Materiais recebidos</dt>
               <dd className="mt-2 text-[40px] font-light leading-none tracking-[-0.04em] tabular-nums">
                 {r.done}
@@ -102,7 +105,7 @@ export function Immersion() {
         </div>
 
         {/* mapa de departamentos */}
-        <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className={`v3-stagger mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 ${seen ? "is-in" : ""}`} ref={gridRef}>
           {DEPARTMENTS.map((dep, i) => {
             const ids = DISCOVERY_QUESTIONS.filter((q) => q.dept === dep.id).map((q) => q.id);
             const p = discoveryProgress(session, ids);
@@ -112,10 +115,10 @@ export function Immersion() {
                   type="button"
                   onClick={() => setWs(dep.id)}
                   aria-haspopup="dialog"
-                  className="group flex h-full min-h-[232px] w-full flex-col rounded-[20px] border border-line bg-[#fbfbf9] p-5 text-left transition-[border-color,box-shadow,translate] duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-[0_24px_50px_-32px_rgba(32,34,33,.35)]"
+                  className="theme-light group flex h-full min-h-[232px] w-full flex-col rounded-[20px] bg-white p-5 text-left text-foreground shadow-[0_20px_40px_-28px_rgba(7,20,38,.7)] transition-[box-shadow,translate] duration-200 hover:-translate-y-1 hover:shadow-[0_30px_50px_-26px_rgba(7,20,38,.85)]"
                 >
                   <span className="flex items-start justify-between">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#e7e7e3] text-[#202221] transition-colors group-hover:bg-[#202221] group-hover:text-white">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#e9ebee] text-[#082c9c] transition-colors group-hover:bg-[#082c9c] group-hover:text-white">
                       <Icon name={DEPT_ICON[dep.id] ?? "documentos"} size={20} />
                     </span>
                     <span className="relative flex items-center justify-center">
@@ -143,7 +146,7 @@ export function Immersion() {
               type="button"
               onClick={() => setWs(MATERIALS)}
               aria-haspopup="dialog"
-              className="group flex h-full min-h-[232px] w-full flex-col rounded-[20px] bg-[#202221] p-5 text-left text-[#f5f5f2] transition-[translate,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_24px_50px_-28px_rgba(32,34,33,.6)]"
+              className="group flex h-full min-h-[232px] w-full flex-col rounded-[20px] bg-[#071426] p-5 text-left text-[#f4f5f6] shadow-[0_20px_40px_-28px_rgba(7,20,38,.7)] transition-[translate,box-shadow] duration-200 hover:-translate-y-1"
             >
               <span className="flex items-start justify-between">
                 <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10">
@@ -167,7 +170,7 @@ export function Immersion() {
         </ul>
 
         <p className="mt-6 flex max-w-[84ch] items-start gap-3 text-sm leading-relaxed text-muted">
-          <span aria-hidden className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5c00]" />
+          <span aria-hidden className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff6000]" />
           Os registros ficam apenas neste navegador e não são sincronizados. Não registre informações confidenciais nesta demonstração.
         </p>
       </div>
@@ -178,11 +181,11 @@ export function Immersion() {
         data-lenis-prevent
         aria-labelledby="ws-title"
         onClose={() => setWs(null)}
-        className="theme-light fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none bg-[#e7e7e3] p-0 text-foreground outline-none backdrop:bg-[#202221]/60"
+        className="theme-light fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none bg-[#e9ebee] p-0 text-foreground outline-none backdrop:bg-[#161b22]/60"
       >
         {ws && (
           <div ref={scrollRef} className="flex h-full flex-col overflow-y-auto overscroll-contain" data-lenis-prevent>
-            <div className="sticky top-0 z-10 border-b border-line bg-[#e7e7e3]/95 backdrop-blur">
+            <div className="sticky top-0 z-10 border-b border-line bg-[#e9ebee]/95 backdrop-blur">
               <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-4 px-5 pt-4 md:px-10">
                 <div className="min-w-0">
                   <p className="v2-mono text-[11px] text-muted">Imersão estratégica · espaço de trabalho</p>
@@ -193,7 +196,7 @@ export function Immersion() {
                 <button
                   type="button"
                   onClick={() => dialogRef.current?.close()}
-                  className="flex h-11 shrink-0 items-center gap-2 rounded-full border border-line-strong px-4 text-sm transition-colors hover:bg-[#202221] hover:text-white"
+                  className="flex h-11 shrink-0 items-center gap-2 rounded-full border border-line-strong px-4 text-sm transition-colors hover:bg-[#161b22] hover:text-white"
                 >
                   Fechar <span aria-hidden>✕</span>
                 </button>
@@ -210,7 +213,7 @@ export function Immersion() {
                         aria-selected={on}
                         onClick={() => setWs(t.id)}
                         className={`flex h-10 shrink-0 items-center whitespace-nowrap rounded-full border px-4 text-sm transition-colors ${
-                          on ? "border-[#202221] bg-[#202221] text-white" : "border-line bg-[#f5f5f2] text-muted hover:text-foreground"
+                          on ? "border-[#161b22] bg-[#161b22] text-white" : "border-line bg-[#f4f5f6] text-muted hover:text-foreground"
                         }`}
                       >
                         {t.label}

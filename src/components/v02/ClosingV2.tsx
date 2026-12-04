@@ -23,9 +23,9 @@ export function ClosingV2() {
   const shot = HERO_FILM.shots[0];
 
   return (
-    <section id="encerramento" aria-labelledby="encerramento-title" className="theme-dark relative overflow-hidden bg-[#202221] text-[#f5f5f2]">
+    <section id="encerramento" aria-labelledby="encerramento-title" className="theme-dark relative overflow-hidden bg-[#071426] text-[#f4f5f6]">
       <Image src={shot.still} alt="" fill sizes="100vw" className="object-cover opacity-55" />
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[#202221] via-[#202221]/70 to-[#202221]" />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[#071426] via-[#071426]/70 to-[#071426]" />
 
       <div className="relative mx-auto max-w-[1440px] px-5 pb-10 pt-28 md:px-10 md:pt-40">
         <p className="v2-mono flex items-center gap-3 text-xs text-white/60">
@@ -44,7 +44,7 @@ export function ClosingV2() {
           {STEPS.map((s, i) => (
             <li key={s.t} className="flex flex-col gap-3 border-t border-white/25 pt-5">
               <span className="v2-mono flex items-center gap-2 text-[11px] text-white/60">
-                {i === 0 && <span className="h-1.5 w-1.5 rounded-full bg-[#ff5c00]" />}
+                {i === 0 && <span className="h-1.5 w-1.5 rounded-full bg-[#ff6000]" />}
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="text-xl leading-tight tracking-[-0.02em]">{s.t}</h3>
@@ -78,10 +78,14 @@ export function ClosingV2() {
               <Image src="/brand/aera-wordmark-white.png" alt="AERA" width={120} height={28} className="h-[15px] w-auto" />
             </div>
             <p className="text-sm text-white/70">SLOG ONE × AERA · Parceira estratégica e tecnológica</p>
+            <p className="text-[clamp(1.1rem,1.8vw,1.5rem)] font-light tracking-[-0.02em] text-white">
+              Industrial precision. <em className="v2-accent">Human intelligence.</em>
+            </p>
           </div>
           <div className="v2-mono flex flex-col gap-1 text-[11px] text-white/55 md:text-right">
             <span>Apresentação de discovery · nome de trabalho · dados de demonstração fictícios.</span>
             <span>Imagens ilustrativas. Os registros ficam neste navegador. Página não indexada.</span>
+            <span className="text-white/80">Designed by AERA.</span>
           </div>
         </footer>
       </div>

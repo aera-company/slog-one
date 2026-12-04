@@ -35,29 +35,29 @@ export function SymbolStage({ p, className = "" }: { p: number; className?: stri
     <svg viewBox="140 160 1730 1180" className={className} role="img" aria-label="As quatro peças do símbolo SLOG CLEAN se unem: processos, pessoas, informações e operações em uma única plataforma">
       {/* moldura e marcadores */}
       <g opacity={1 - dockT}>
-        <rect x="180" y="200" width="1650" height="1100" fill="none" stroke="#f5f5f2" strokeOpacity="0.12" />
+        <rect x="180" y="200" width="1650" height="1100" fill="none" stroke="#f4f5f6" strokeOpacity="0.12" />
         {[
           [180, 200],
           [1830, 200],
           [180, 1300],
           [1830, 1300],
         ].map(([x, y]) => (
-          <path key={`${x}-${y}`} d={`M${x - 10} ${y}H${x + 10}M${x} ${y - 10}V${y + 10}`} stroke="#f5f5f2" strokeOpacity="0.5" />
+          <path key={`${x}-${y}`} d={`M${x - 10} ${y}H${x + 10}M${x} ${y - 10}V${y + 10}`} stroke="#f4f5f6" strokeOpacity="0.5" />
         ))}
       </g>
 
       {/* janela do sistema, que se desenha no fim */}
       <g opacity={dockT}>
-        <rect x="240" y="250" width="1530" height="1000" rx="28" fill="#f5f5f2" stroke="#c5c7c5" />
-        <line x1="240" y1="410" x2="1770" y2="410" stroke="#c5c7c5" />
-        <text x="470" y="345" fontSize="46" fill="#202221" fontWeight="400">
+        <rect x="240" y="250" width="1530" height="1000" rx="28" fill="#f4f5f6" stroke="#c4c9cf" />
+        <line x1="240" y1="410" x2="1770" y2="410" stroke="#c4c9cf" />
+        <text x="470" y="345" fontSize="46" fill="#161b22" fontWeight="400">
           SLOG ONE
         </text>
         {STATIONS.map((s, i) => (
           <g key={s}>
-            <circle cx={380 + i * 205} cy={760} r="10" fill={i === 2 || i === 3 ? "#ff5c00" : "#202221"} />
-            {i < 6 && <line x1={392 + i * 205} y1={760} x2={573 + i * 205} y2={760} stroke="#202221" strokeOpacity="0.35" />}
-            <text x={380 + i * 205} y={820} fontSize="26" textAnchor="middle" fill="#6b6f6c">
+            <circle cx={380 + i * 205} cy={760} r="10" fill={i === 2 || i === 3 ? "#ff5c00" : "#161b22"} />
+            {i < 6 && <line x1={392 + i * 205} y1={760} x2={573 + i * 205} y2={760} stroke="#161b22" strokeOpacity="0.35" />}
+            <text x={380 + i * 205} y={820} fontSize="26" textAnchor="middle" fill="#636b75">
               {s}
             </text>
           </g>
@@ -71,8 +71,8 @@ export function SymbolStage({ p, className = "" }: { p: number; className?: stri
         const labelOpacity = joined ? 0 : p < 0.06 ? 0.75 : on ? 1 : 0.3;
         return (
           <g key={`l-${s.id}`} opacity={1 - dockT}>
-            <line x1={s.lx} y1={s.ly - 14} x2={s.cx + s.dx * (1 - t)} y2={s.cy + s.dy * (1 - t)} stroke="#f5f5f2" strokeOpacity={0.18 * (1 - t)} />
-            <text x={s.lx} y={s.ly} textAnchor="middle" fontSize="30" fill="#f5f5f2" opacity={labelOpacity} style={{ fontFamily: "var(--font-geist-mono)", transition: "opacity .3s" }}>
+            <line x1={s.lx} y1={s.ly - 14} x2={s.cx + s.dx * (1 - t)} y2={s.cy + s.dy * (1 - t)} stroke="#f4f5f6" strokeOpacity={0.18 * (1 - t)} />
+            <text x={s.lx} y={s.ly} textAnchor="middle" fontSize="30" fill="#f4f5f6" opacity={labelOpacity} style={{ fontFamily: "var(--font-geist-mono)", transition: "opacity .3s" }}>
               {s.label}
             </text>
           </g>
@@ -81,14 +81,14 @@ export function SymbolStage({ p, className = "" }: { p: number; className?: stri
 
       {/* o símbolo */}
       <g transform={`translate(${gx} ${gy}) translate(1005 748) scale(${scale}) translate(-1005 -748)`}>
-        <g opacity={colorT * (1 - dockT) * 0.5} stroke="#f5f5f2" fill="none">
+        <g opacity={colorT * (1 - dockT) * 0.5} stroke="#f4f5f6" fill="none">
           <circle cx="1005" cy="748" r="345" strokeDasharray="4 8" />
           <path d="M1005 360V1140M620 748H1390M735 478L1275 1018M1275 478L735 1018" strokeOpacity="0.5" />
         </g>
         {PIECES.map((s) => {
           const t = ease(clamp((p - s.start) / DUR));
           const k = 1 - t;
-          const fill = colorT > 0 || dockT > 0 ? s.color : "#f5f5f2";
+          const fill = colorT > 0 || dockT > 0 ? s.color : "#f4f5f6";
           return (
             <path
               key={s.id}
@@ -102,7 +102,7 @@ export function SymbolStage({ p, className = "" }: { p: number; className?: stri
         })}
       </g>
 
-      <text x="1005" y="1215" textAnchor="middle" fontSize="40" fill="#f5f5f2" opacity={joined ? 1 - dockT : 0} style={{ transition: "opacity .4s" }}>
+      <text x="1005" y="1215" textAnchor="middle" fontSize="40" fill="#f4f5f6" opacity={joined ? 1 - dockT : 0} style={{ transition: "opacity .4s" }}>
         Conectados em uma única plataforma.
       </text>
     </svg>

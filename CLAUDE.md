@@ -12,6 +12,7 @@ App derivado de `../new-3d-landingbase` (Next.js 16 + React 19 + Tailwind v4 + L
 - **CSS**: classes de componente ficam em `@layer components`. CSS sem layer vence os utilitários do Tailwind v4.
 - **Mídia**: assets aprovados vão para `public/media` e são ligados em `src/content/media.ts` (ver `../ASSET_MANIFEST.md`).
 - **V02**: é a página principal (`/`, `src/app/page.tsx`), com componentes em `src/components/v02`; a V01 fica em `/v01`. Trabalho na branch `v02`. A pele vem da classe `.v2` em `globals.css`. Não levar falas da reunião para a V02. Merge na `main` e deploy só com ordem do Tiago.
+- **V3**: refino na branch `v03` (tag `v02` guarda a V2). Paleta: cobalto `#082C9C`, navy `#071426`, branco `#F4F5F6`, carbono `#161B22`, laranja `#FF6000`. Não gerar mídia sem aprovação: pedidos ficam em `../ASSETS_REQUEST_V3.md`.
 - **Publicação**: nada de deploy ou repositório sem ordem do Tiago. A seção "O que ouvimos" tem falas da reunião: só publicar com autenticação.
 - **Direção do Tiago (04/12)**: sem fundo azul escuro, pouco inglês, menos texto, experiência dinâmica (parallax, rolagem horizontal, ícones clicáveis), foco no sistema (nada de marca ou marketing), painel com gráficos.
 

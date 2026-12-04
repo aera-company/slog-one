@@ -12,12 +12,16 @@ import { Simulation } from "@/components/v02/Simulation";
 import { Implementation } from "@/components/v02/Implementation";
 import { Immersion } from "@/components/v02/Immersion";
 import { ClosingV2 } from "@/components/v02/ClosingV2";
+import { CreativeBreak01 } from "@/components/v02/CreativeBreak01";
+import { CreativeBreak02 } from "@/components/v02/CreativeBreak02";
 
 const serif = Instrument_Serif({ variable: "--font-accent", subsets: ["latin"], weight: "400", style: ["italic"] });
 
 export const metadata: Metadata = { title: "SLOG ONE · SLOG CLEAN SERVICES × AERA" };
 
-/* SLOG ONE V02 · Soft Industrial Intelligence.
+/* SLOG ONE V3 · Creative Director's Cut (sobre a arquitetura da V02).
+   Ritmo cromático SLOG CLEAN, dois creative breaks e demonstrações refinadas.
+   Base: Soft Industrial Intelligence.
    Hero em filme, oportunidades, animação assinatura, sistema, demonstração,
    simulação, implementação, imersão e encerramento. A V01 segue em "/v01". */
 export default function V02() {
@@ -31,10 +35,12 @@ export default function V02() {
         <main>
           <HeroFilm />
           <Opportunities />
+          <CreativeBreak01 />
           <Signature />
           <SystemV2 />
           <DemoV2 />
           <Simulation />
+          <CreativeBreak02 />
           <Implementation />
           <Immersion />
           <ClosingV2 />

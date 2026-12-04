@@ -2,6 +2,17 @@
 
 Apresentação interativa **SLOG CLEAN SERVICES × AERA** para a reunião de 08/12/2026. Protótipo com dados de demonstração fictícios, não o sistema operacional.
 
+## V3 · Creative Director's Cut (branch `v03`, local)
+
+Refino criativo sobre a arquitetura da V02, sem mudar conteúdo, demonstrações nem os checklists. A V02 está preservada na tag `v02` e é o que está no ar.
+
+- **Ritmo cromático**: azul cobalto `#082C9C` em grandes superfícies (demonstração e imersão), navy `#071426` na animação assinatura e no encerramento, branco industrial `#F4F5F6` nos demais capítulos, laranja `#FF6000` só como sinal. Tema novo `.v2 .theme-cobalt` em `globals.css`.
+- **Creative Break 01** (`CreativeBreak01.tsx`), depois das oportunidades: foto em tela cheia com parallax e headline que entra palavra a palavra com o scroll.
+- **Creative Break 02** (`CreativeBreak02.tsx`), antes da implementação: quadro sobre o cobalto que abre até a tela cheia, câmera recuando sobre o oceano, headline por máscara.
+- **Movimento** (`motion.tsx` + classes `v3-*`): títulos de seção por máscara, entradas escalonadas, contagem dos indicadores, linhas e arcos que se desenham. Tudo respeita movimento reduzido.
+- **Demonstrações**: janela com profundidade, superfícies brancas, azul da marca nos dados, transições de seleção nos gráficos. O aviso de dados fictícios continua visível.
+- **Assets**: os breaks usam fotos que já existiam (`public/media/v03`). Melhorias opcionais em `../ASSETS_REQUEST_V3.md`.
+
 ## V02 · Soft Industrial Intelligence (branch `v02`, rota `/`)
 
 Reformulação criativa, comercial e de UX. A V01 continua em `/v01` e na `main` (tag `v01`). `/v02` redireciona para `/`. Direção e copy em `../BRAND/Creative_Direction/V02/`.

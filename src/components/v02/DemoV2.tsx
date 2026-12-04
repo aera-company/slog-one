@@ -35,8 +35,9 @@ export function DemoV2() {
   const cur = TABS.find((t) => t.id === tab)!;
 
   return (
-    <section id="demonstracao" aria-labelledby="demonstracao-title" className="theme-light bg-background text-foreground">
-      <div className="mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-32">
+    <section id="demonstracao" aria-labelledby="demonstracao-title" className="theme-cobalt relative overflow-clip bg-background text-foreground">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[70%] bg-[radial-gradient(120%_80%_at_80%_0%,rgba(255,255,255,.14),transparent_60%)]" />
+      <div className="relative mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-32">
         <SectionHead
           n="03"
           label="Demonstração"
@@ -48,14 +49,20 @@ export function DemoV2() {
           lead="Explore uma demonstração interativa do SLOG ONE e conheça as possibilidades de integração entre os diferentes departamentos da empresa."
         />
 
-        <div className="v2-shadow mt-12 overflow-hidden rounded-[24px] border border-line-strong bg-background">
+        <div className="theme-light v3-window mt-14 overflow-hidden rounded-[24px] bg-background text-foreground">
           {/* barra superior da janela */}
           <div className="flex items-center justify-between gap-4 border-b border-line bg-surface px-4 py-3 md:px-6">
-            <span className="text-[15px] tracking-[-0.02em]">SLOG ONE</span>
-            <span className="hidden text-[13px] text-muted sm:block">{cur.label}</span>
+            <span className="flex items-center gap-2 whitespace-nowrap text-[15px] tracking-[-0.02em]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/slog-symbol-color.svg" alt="" width={20} height={20} />
+              SLOG ONE
+              <span className="hidden text-muted sm:inline">/ {cur.label}</span>
+            </span>
             <span className="v2-mono flex items-center gap-2 rounded-full border border-line px-3 py-1 text-[11px] text-muted">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#ff5c00]" />
-              Demonstração · dados fictícios
+              <span className="h-1.5 w-1.5 rounded-full bg-[#ff6000]" />
+              <span className="whitespace-nowrap">
+                <span className="hidden sm:inline">Demonstração · </span>dados fictícios
+              </span>
             </span>
           </div>
 
@@ -77,7 +84,7 @@ export function DemoV2() {
                       title={t.label}
                       onClick={() => setTab(t.id)}
                       className={`flex h-12 shrink-0 items-center gap-3 rounded-full border px-[13px] text-sm transition-colors xl:px-4 ${
-                        on ? "border-[#202221] bg-[#202221] text-white" : "border-line bg-surface text-muted hover:text-foreground"
+                        on ? "border-[#082c9c] bg-[#082c9c] text-white shadow-[0_10px_20px_-12px_rgba(8,44,156,.8)]" : "border-line bg-surface text-muted hover:border-line-strong hover:text-foreground"
                       }`}
                     >
                       <Icon name={t.icon} size={20} />

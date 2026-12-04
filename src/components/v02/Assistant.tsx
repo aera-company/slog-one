@@ -76,7 +76,7 @@ export function Assistant() {
         <ul className="flex flex-col gap-2">
           {QUERIES.map((x, i) => (
             <li key={x.q}>
-              <button type="button" onClick={() => ask(i)} className="flex min-h-12 w-full items-center justify-between gap-3 rounded-full border border-line-strong px-5 text-left text-sm transition-colors hover:bg-[#fbfbf9]">
+              <button type="button" onClick={() => ask(i)} className="flex min-h-12 w-full items-center justify-between gap-3 rounded-full border border-line-strong px-5 text-left text-sm transition-colors hover:bg-[#fbfcfc]">
                 {x.q}
                 <span aria-hidden>→</span>
               </button>
@@ -86,7 +86,7 @@ export function Assistant() {
         <p className="mt-auto text-xs leading-relaxed text-muted">Simulação roteirizada sobre dados de demonstração. Consultas livres, voz e ações fazem parte da etapa 4, com revisão humana.</p>
       </div>
 
-      <div className="relative min-h-[380px] overflow-hidden rounded-[14px] border border-line bg-[#fbfbf9] p-5" aria-live="polite">
+      <div className="relative min-h-[380px] overflow-hidden rounded-[14px] border border-line bg-[#fbfcfc] p-5" aria-live="polite">
         <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full" style={{ background: "radial-gradient(closest-side, rgba(255,92,0,.16), rgba(255,92,0,0))" }} />
         <p className="v2-mono relative text-xs text-muted">Registro de consultas</p>
         {log.length === 0 ? (
@@ -98,7 +98,7 @@ export function Assistant() {
                 <p className="text-sm text-muted">{a.q}</p>
                 <p className="mt-2 text-[17px] leading-relaxed">{a.text}</p>
                 <p className="v2-mono mt-3 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-[11px] text-muted">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#ff5c00]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#ff6000]" />
                   Origem: {a.source}
                 </p>
               </li>

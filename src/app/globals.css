@@ -408,7 +408,7 @@ dialog::backdrop {
   left: 0;
   right: 0;
   height: 50%;
-  background: #202221;
+  background: #161b22;
   z-index: 5;
   animation: hero-bar-open 1.5s cubic-bezier(0.65, 0, 0.35, 1) 0.15s both;
 }
@@ -463,30 +463,33 @@ dialog::backdrop {
 .v2,
 .v2 .theme-light,
 .v2 .theme-white {
-  --mineral: #e7e7e3;
-  --soft-white: #f5f5f2;
-  --paper: #fbfbf9;
-  --titanium: #c5c7c5;
-  --steel: #6b6f6c;
-  --carbon: #202221;
-  --signal: #ff5c00;
-  --ink: #202221;
-  --slog-blue: #202221; /* azul oficial só existe dentro do logotipo */
-  --slog-orange: #ff5c00;
-  --industrial-white: #f5f5f2;
+  /* V3: identidade cromática SLOG CLEAN */
+  --cobalt: #082c9c;
+  --navy: #071426;
+  --mineral: #e9ebee;
+  --soft-white: #f4f5f6;
+  --paper: #fbfcfc;
+  --titanium: #c4c9cf;
+  --steel: #636b75;
+  --carbon: #161b22;
+  --signal: #ff6000;
+  --ink: #161b22;
+  --slog-blue: #082c9c;
+  --slog-orange: #ff6000;
+  --industrial-white: #f4f5f6;
 
   --background: var(--mineral);
   --foreground: var(--carbon);
-  --muted: #5f6360;
-  --line: rgba(32, 34, 33, 0.13);
-  --line-strong: rgba(32, 34, 33, 0.32);
+  --muted: #59616c;
+  --line: rgba(22, 27, 34, 0.12);
+  --line-strong: rgba(22, 27, 34, 0.3);
   --surface: var(--soft-white);
-  --surface-2: #dcdcd7;
+  --surface-2: #dde1e6;
   --accent: var(--carbon);
-  --accent-text: var(--carbon);
+  --accent-text: var(--cobalt);
   --on-accent: #ffffff;
-  --focus: var(--carbon);
-  --ok: #2f7d5b;
+  --focus: var(--cobalt);
+  --ok: #1f7a55;
   --warn: #8a5a0c;
   --alert: #b3392b;
 }
@@ -496,17 +499,30 @@ dialog::backdrop {
 }
 .v2 .theme-dark,
 .v2 .theme-blue {
-  --background: var(--carbon);
-  --foreground: #f5f5f2;
-  --muted: #b9bcb8;
-  --line: rgba(245, 245, 242, 0.16);
-  --line-strong: rgba(245, 245, 242, 0.4);
-  --surface: rgba(245, 245, 242, 0.06);
-  --surface-2: rgba(245, 245, 242, 0.12);
-  --accent: #f5f5f2;
-  --accent-text: #f5f5f2;
+  --background: var(--navy);
+  --foreground: #f4f5f6;
+  --muted: #aeb6c2;
+  --line: rgba(244, 245, 246, 0.16);
+  --line-strong: rgba(244, 245, 246, 0.4);
+  --surface: rgba(244, 245, 246, 0.06);
+  --surface-2: rgba(244, 245, 246, 0.12);
+  --accent: #f4f5f6;
+  --accent-text: #f4f5f6;
   --on-accent: var(--carbon);
-  --focus: #f5f5f2;
+  --focus: #f4f5f6;
+}
+.v2 .theme-cobalt {
+  --background: var(--cobalt);
+  --foreground: #ffffff;
+  --muted: rgba(255, 255, 255, 0.74);
+  --line: rgba(255, 255, 255, 0.18);
+  --line-strong: rgba(255, 255, 255, 0.42);
+  --surface: rgba(255, 255, 255, 0.07);
+  --surface-2: rgba(255, 255, 255, 0.14);
+  --accent: #ffffff;
+  --accent-text: #ffffff;
+  --on-accent: var(--cobalt);
+  --focus: #ffffff;
 }
 .v2 {
   background: var(--soft-white);
@@ -548,7 +564,7 @@ dialog::backdrop {
   font-family: var(--font-geist-mono), ui-monospace, monospace;
 }
 .v2-shadow {
-  box-shadow: 0 24px 60px -32px rgba(32, 34, 33, 0.28);
+  box-shadow: 0 24px 60px -32px rgba(7, 20, 38, 0.3);
 }
 @keyframes v2-panel-in {
   from {
@@ -562,4 +578,94 @@ dialog::backdrop {
 }
 .v2-panel-in {
   animation: v2-panel-in 0.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* ============================================================
+   V3 · movimento: entradas tipográficas e escalonadas
+   ============================================================ */
+.v3-rise,
+.v3-stagger > *,
+.v3-fade {
+  opacity: 0;
+  translate: 0 22px;
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s),
+    translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s);
+}
+.v3-fade {
+  translate: 0 0;
+}
+.v3-rise.is-in,
+.v3-stagger.is-in > *,
+.is-in .v3-fade,
+.v3-fade.is-in {
+  opacity: 1;
+  translate: 0 0;
+}
+.v3-stagger.is-in > *:nth-child(2) { transition-delay: 0.07s; }
+.v3-stagger.is-in > *:nth-child(3) { transition-delay: 0.14s; }
+.v3-stagger.is-in > *:nth-child(4) { transition-delay: 0.21s; }
+.v3-stagger.is-in > *:nth-child(5) { transition-delay: 0.28s; }
+.v3-stagger.is-in > *:nth-child(6) { transition-delay: 0.35s; }
+.v3-stagger.is-in > *:nth-child(7) { transition-delay: 0.42s; }
+.v3-stagger.is-in > *:nth-child(n + 8) { transition-delay: 0.49s; }
+/* linha que sobe por trás de uma máscara */
+.v3-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.v3-mask > span {
+  display: block;
+  translate: 0 108%;
+  transition: translate 1.05s cubic-bezier(0.2, 0.75, 0.2, 1) var(--d, 0s);
+}
+.is-in .v3-mask > span,
+.v3-mask.is-in > span {
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .v3-rise,
+  .v3-stagger > *,
+  .v3-fade {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .v3-mask > span {
+    translate: 0 0;
+  }
+}
+/* profundidade das janelas de produto */
+.v3-window {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 2px 4px rgba(7, 20, 38, 0.06),
+    0 28px 60px -24px rgba(7, 20, 38, 0.45),
+    0 80px 120px -60px rgba(7, 20, 38, 0.5);
+}
+.v3-lift {
+  transition:
+    translate 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.2s;
+}
+.v3-lift:hover {
+  translate: 0 -2px;
+  box-shadow: 0 18px 36px -22px rgba(7, 20, 38, 0.35);
+}
+@keyframes v3-draw {
+  from { stroke-dashoffset: var(--len, 1200); }
+  to { stroke-dashoffset: 0; }
+}
+.v3-draw {
+  stroke-dasharray: var(--len, 1200);
+  animation: v3-draw 1.4s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+}
+@keyframes v3-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 96, 0, 0.5); }
+  60% { box-shadow: 0 0 0 7px rgba(255, 96, 0, 0); }
+}
+.v3-live {
+  animation: v3-pulse 2.4s ease-out infinite;
 }

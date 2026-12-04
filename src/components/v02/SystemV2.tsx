@@ -36,8 +36,8 @@ export function SystemV2() {
           <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-4 md:px-8">
             <div className="flex items-center gap-3">
               <svg viewBox={SYMBOL_VIEWBOX} className="h-8 w-8" aria-hidden>
-                <path d={SYMBOL_PIECES.orangeBody} fill="#ff5c00" />
-                <path d={SYMBOL_PIECES.orangeArc} fill="#ff5c00" />
+                <path d={SYMBOL_PIECES.orangeBody} fill="#ff6000" />
+                <path d={SYMBOL_PIECES.orangeArc} fill="#ff6000" />
                 <path d={SYMBOL_PIECES.blueBody} fill="#002dc3" />
                 <path d={SYMBOL_PIECES.blueArc} fill="#002dc3" />
               </svg>
@@ -56,10 +56,10 @@ export function SystemV2() {
                   <li key={st} className="relative flex w-[14.28%] flex-col items-center gap-3 text-center">
                     <span
                       className={`relative z-10 flex h-[27px] w-[27px] items-center justify-center rounded-full border transition-all duration-300 ${
-                        on ? "scale-110 border-[#ff5c00] bg-[#ff5c00]" : "border-line-strong bg-surface"
+                        on ? "scale-110 border-[#ff6000] bg-[#ff6000]" : "border-line-strong bg-surface"
                       }`}
                     >
-                      <span className={`h-1.5 w-1.5 rounded-full ${on ? "bg-[#202221]" : "bg-[#c5c7c5]"}`} />
+                      <span className={`h-1.5 w-1.5 rounded-full ${on ? "bg-[#161b22]" : "bg-[#c4c9cf]"}`} />
                     </span>
                     <span className={`text-sm leading-tight transition-colors ${on ? "font-medium text-foreground" : "text-muted"}`}>{st}</span>
                     <span className="v2-mono text-[11px] text-muted">0{i + 1}</span>
@@ -83,7 +83,7 @@ export function SystemV2() {
                         onClick={() => setSel(mod.id)}
                         aria-pressed={on}
                         className={`flex min-h-12 items-center gap-2.5 rounded-full border px-4 text-sm transition-colors ${
-                          on ? "border-[#202221] bg-[#202221] text-white" : "border-line-strong hover:bg-[#fbfbf9]"
+                          on ? "border-[#161b22] bg-[#161b22] text-white" : "border-line-strong hover:bg-[#fbfcfc]"
                         }`}
                       >
                         <Icon name={mod.icon} size={18} />
@@ -98,7 +98,7 @@ export function SystemV2() {
               </p>
             </div>
 
-            <article aria-live="polite" className="flex flex-col gap-4 border-t border-line bg-[#fbfbf9] p-5 md:p-8 lg:col-span-5 lg:border-l lg:border-t-0">
+            <article aria-live="polite" className="flex flex-col gap-4 border-t border-line bg-[#fbfcfc] p-5 md:p-8 lg:col-span-5 lg:border-l lg:border-t-0">
               <div className="flex items-center justify-between gap-3">
                 <span className="flex h-11 w-11 items-center justify-center rounded-full border border-line-strong">
                   <Icon name={m.icon} size={20} />
@@ -107,9 +107,9 @@ export function SystemV2() {
               </div>
               <h3 className="text-[28px] font-light leading-tight tracking-[-0.025em]">{m.name}</h3>
               <p className="text-[17px] leading-snug">{m.what}</p>
-              <p className="border-l border-[#ff5c00] pl-3 text-sm leading-relaxed text-muted">{m.limit}</p>
+              <p className="border-l border-[#ff6000] pl-3 text-sm leading-relaxed text-muted">{m.limit}</p>
               {m.tab ? (
-                <button type="button" onClick={() => openDemoTab(m.tab!)} className="mt-auto inline-flex min-h-12 items-center gap-2 self-start rounded-full bg-[#202221] px-6 text-sm font-medium text-white">
+                <button type="button" onClick={() => openDemoTab(m.tab!)} className="mt-auto inline-flex min-h-12 items-center gap-2 self-start rounded-full bg-[#161b22] px-6 text-sm font-medium text-white">
                   Ver na demonstração <span aria-hidden>→</span>
                 </button>
               ) : (

@@ -71,10 +71,11 @@ export function Implementation() {
   };
 
   return (
-    <section id="implementacao" aria-labelledby="implementacao-title" className="theme-light bg-background text-foreground">
+    <section id="implementacao" aria-labelledby="implementacao-title" className="theme-white bg-background text-foreground">
       <div className="mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-32">
         <SectionHead
           n="05"
+          size="xl"
           label="Implementação"
           title={
             <span id="implementacao-title">
@@ -100,11 +101,11 @@ export function Implementation() {
                 onClick={() => setSel(i)}
                 className="group flex flex-col gap-3 text-left"
               >
-                <span className="relative block h-[3px] w-full overflow-hidden rounded-full bg-[#c5c7c5]">
-                  <span className="absolute inset-0 origin-left bg-[#202221] transition-transform duration-500 ease-out" style={{ transform: `scaleX(${i <= sel ? 1 : 0})` }} />
+                <span className="relative block h-[3px] w-full overflow-hidden rounded-full bg-[#c4c9cf]">
+                  <span className="absolute inset-0 origin-left bg-[#082c9c] transition-transform duration-500 ease-out" style={{ transform: `scaleX(${i <= sel ? 1 : 0})` }} />
                 </span>
                 <span className="flex items-baseline gap-3">
-                  <span className={`v2-mono text-[11px] ${on ? "text-[#ff5c00]" : "text-muted"}`}>Etapa {st.n}</span>
+                  <span className={`v2-mono text-[11px] ${on ? "text-[#ff6000]" : "text-muted"}`}>Etapa {st.n}</span>
                 </span>
                 <span className={`text-[clamp(1.05rem,1.6vw,1.45rem)] leading-tight tracking-[-0.02em] transition-colors ${on ? "font-medium" : "text-muted group-hover:text-foreground"}`}>{st.name}</span>
               </button>
@@ -113,10 +114,10 @@ export function Implementation() {
         </div>
 
         {/* painel da etapa */}
-        <div id="impl-panel" role="tabpanel" aria-labelledby={`impl-tab-${sel}`} key={sel} className="v2-panel-in v2-shadow mt-8 grid overflow-hidden rounded-[24px] border border-line bg-[#f5f5f2] lg:grid-cols-12">
+        <div id="impl-panel" role="tabpanel" aria-labelledby={`impl-tab-${sel}`} key={sel} className="v2-panel-in v2-shadow mt-8 grid overflow-hidden rounded-[24px] border border-line bg-[#f4f5f6] lg:grid-cols-12">
           <div className="flex flex-col gap-8 p-6 md:p-10 lg:col-span-7">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-6">
-              <span aria-hidden className="text-[clamp(4.5rem,9vw,8.5rem)] font-extralight leading-[0.8] tracking-[-0.06em] text-[#c5c7c5]">
+              <span aria-hidden className="text-[clamp(4.5rem,9vw,8.5rem)] font-extralight leading-[0.8] tracking-[-0.06em] text-[#c4c9cf]">
                 {s.n}
               </span>
               <div className="pt-1">
@@ -136,7 +137,7 @@ export function Implementation() {
                     <button
                       type="button"
                       onClick={() => openDemoTab(it.tab!)}
-                      className="v2-mono flex min-h-11 shrink-0 items-center gap-2 rounded-full px-3 text-[11px] text-muted transition-colors hover:bg-[#e7e7e3] hover:text-foreground"
+                      className="v2-mono flex min-h-11 shrink-0 items-center gap-2 rounded-full px-3 text-[11px] text-muted transition-colors hover:bg-[#e9ebee] hover:text-foreground"
                     >
                       Ver<span className="hidden sm:inline"> na demonstração</span> <span aria-hidden>↗</span>
                     </button>
@@ -147,9 +148,9 @@ export function Implementation() {
               ))}
             </ul>
 
-            <div className="rounded-[16px] bg-[#e7e7e3] p-5">
+            <div className="rounded-[16px] bg-[#e9ebee] p-5">
               <p className="v2-mono flex items-center gap-2 text-[11px] text-muted">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#ff5c00]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#ff6000]" />
                 Etapa concluída quando
               </p>
               <p className="mt-2 max-w-[58ch] leading-relaxed">{s.done}</p>
@@ -158,7 +159,7 @@ export function Implementation() {
 
           <figure className="relative min-h-[260px] lg:col-span-5">
             <Image src={shot.still} alt="" fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
-            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#202221]/70 via-transparent to-transparent" />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#161b22]/70 via-transparent to-transparent" />
             <figcaption className="v2-mono absolute bottom-4 left-5 text-[11px] text-white/70">Imagem ilustrativa</figcaption>
           </figure>
         </div>

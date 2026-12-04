@@ -94,11 +94,11 @@ function Card({ o, active }: { o: Opportunity; active: boolean }) {
     <article
       data-card
       className={`flex min-h-[440px] w-[82vw] shrink-0 flex-col justify-between rounded-[20px] border p-6 transition-[background-color,border-color,box-shadow] duration-300 sm:w-[360px] md:p-7 ${
-        active ? "v2-shadow border-line-strong bg-[#fbfbf9]" : "border-line bg-transparent"
+        active ? "v2-shadow border-line-strong bg-[#fbfcfc]" : "border-line bg-transparent"
       }`}
     >
       <div className="flex items-start justify-between gap-4">
-        <span className="text-6xl font-light leading-none tracking-[-0.04em] text-[#c5c7c5]">{o.n}</span>
+        <span className="text-6xl font-light leading-none tracking-[-0.04em] text-[#c4c9cf]">{o.n}</span>
         <Glyph kind={o.glyph} />
       </div>
       <div>
@@ -115,8 +115,8 @@ function Card({ o, active }: { o: Opportunity; active: boolean }) {
 
 /* Ilustrações de linha, uma por oportunidade. O laranja marca o ponto da ideia. */
 function Glyph({ kind }: { kind: Opportunity["glyph"] }) {
-  const s = { fill: "none", stroke: "#202221", strokeWidth: 1.4, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
-  const sig = "#ff5c00";
+  const s = { fill: "none", stroke: "#161b22", strokeWidth: 1.4, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  const sig = "#ff6000";
   return (
     <svg viewBox="0 0 112 84" className="h-[84px] w-[112px]" aria-hidden>
       {kind === "bars" && (
@@ -143,7 +143,7 @@ function Glyph({ kind }: { kind: Opportunity["glyph"] }) {
           <path d="M14 70 A42 42 0 0 1 98 70" {...s} />
           <path d="M28 70 A28 28 0 0 1 84 70" {...s} strokeOpacity="0.35" />
           <path d="M28 70 A28 28 0 0 1 68 46" fill="none" stroke={sig} strokeWidth="2.6" strokeLinecap="round" />
-          <circle cx="56" cy="70" r="3" fill="#202221" />
+          <circle cx="56" cy="70" r="3" fill="#161b22" />
         </>
       )}
       {kind === "timeline" && (
@@ -151,7 +151,7 @@ function Glyph({ kind }: { kind: Opportunity["glyph"] }) {
           <path d="M14 42 H98" {...s} />
           {[22, 44, 66, 88].map((x, i) => (
             <g key={x}>
-              <circle cx={x} cy="42" r="5" fill={i === 2 ? sig : "#fbfbf9"} stroke={i === 2 ? sig : "#202221"} strokeWidth="1.4" />
+              <circle cx={x} cy="42" r="5" fill={i === 2 ? sig : "#fbfcfc"} stroke={i === 2 ? sig : "#161b22"} strokeWidth="1.4" />
               <path d={`M${x} ${i % 2 ? 50 : 34} V${i % 2 ? 66 : 18}`} {...s} strokeOpacity="0.4" />
             </g>
           ))}

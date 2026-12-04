@@ -105,7 +105,7 @@ export function HeroFilm() {
       id="inicio"
       data-v2-immersive
       aria-labelledby="hero-title"
-      className="relative bg-[#202221] text-[#f5f5f2]"
+      className="relative bg-[#161b22] text-[#f4f5f6]"
       style={reduced ? undefined : { height: `calc(100svh * ${(1 + (N * SCREENS_PER_SHOT) / (1 - TAIL)).toFixed(2)})` }}
     >
       <div className={reduced ? "" : "sticky top-0 h-[100svh] min-h-[600px] overflow-hidden"}>
@@ -144,7 +144,7 @@ export function HeroFilm() {
           <motion.div className="absolute inset-x-0 bottom-0 z-10 mx-auto max-w-[1440px] px-5 pb-28 md:px-10 md:pb-32" style={reduced ? undefined : { opacity: introCopyOpacity, y: introCopyY }}>
             <h1 id="hero-title" className="overflow-hidden text-[clamp(3.8rem,13.5vw,13rem)] font-light leading-[0.9] tracking-[-0.055em]">
               <span className="hero-rise block">
-                SLOG ONE<span className="text-[#ff5c00]">.</span>
+                SLOG ONE<span className="text-[#ff6000]">.</span>
               </span>
             </h1>
             <div className="mt-5 grid gap-6 md:mt-7 md:grid-cols-12 md:items-end">
@@ -156,7 +156,7 @@ export function HeroFilm() {
                   Uma plataforma integrada para gestão comercial, operacional e financeira, concebida a partir da realidade da SLOG CLEAN.
                 </p>
                 <div className="flex flex-wrap items-center gap-3">
-                  <a href="#oportunidades" className="inline-flex min-h-12 items-center gap-3 rounded-full bg-[#f5f5f2] px-6 text-sm font-medium text-[#202221] transition-transform hover:-translate-y-0.5">
+                  <a href="#oportunidades" className="inline-flex min-h-12 items-center gap-3 rounded-full bg-[#f4f5f6] px-6 text-sm font-medium text-[#161b22] transition-transform hover:-translate-y-0.5">
                     Conheça a solução <span aria-hidden>→</span>
                   </a>
                   <a href="#demonstracao" className="inline-flex min-h-12 items-center rounded-full border border-white/40 px-6 text-sm text-white hover:bg-white/10">
@@ -221,9 +221,9 @@ export function HeroFilm() {
 function Scrim() {
   return (
     <>
-      <div aria-hidden className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(32,34,33,.55) 0%, rgba(32,34,33,0) 22%, rgba(32,34,33,0) 45%, rgba(32,34,33,.88) 100%)" }} />
-      <div aria-hidden className="absolute inset-0 hidden md:block" style={{ background: "linear-gradient(90deg, rgba(32,34,33,.6) 0%, rgba(32,34,33,0) 55%)" }} />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 h-[72%] md:hidden" style={{ background: "linear-gradient(180deg, rgba(32,34,33,0) 0%, rgba(32,34,33,.72) 38%, rgba(32,34,33,.9) 100%)" }} />
+      <div aria-hidden className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(22,27,34,.55) 0%, rgba(22,27,34,0) 22%, rgba(22,27,34,0) 45%, rgba(22,27,34,.88) 100%)" }} />
+      <div aria-hidden className="absolute inset-0 hidden md:block" style={{ background: "linear-gradient(90deg, rgba(22,27,34,.6) 0%, rgba(22,27,34,0) 55%)" }} />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 h-[72%] md:hidden" style={{ background: "linear-gradient(180deg, rgba(22,27,34,0) 0%, rgba(22,27,34,.72) 38%, rgba(22,27,34,.9) 100%)" }} />
     </>
   );
 }
@@ -254,7 +254,7 @@ function ShotPanel({ index, progress, flow, wide, active }: { index: number; pro
           )}
         </motion.div>
         <Scrim />
-        {s.shade > 0 && <div aria-hidden className="absolute inset-0 bg-[#202221]" style={{ opacity: s.shade }} />}
+        {s.shade > 0 && <div aria-hidden className="absolute inset-0 bg-[#161b22]" style={{ opacity: s.shade }} />}
       </motion.div>
 
       <div className="absolute right-5 top-[24%] hidden border-l border-white/70 pl-3 md:right-10 md:block lg:right-[8%]" style={mono}>
@@ -264,7 +264,7 @@ function ShotPanel({ index, progress, flow, wide, active }: { index: number; pro
 
       <motion.div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1440px] px-5 pb-28 md:px-10 md:pb-32" style={flow ? undefined : { opacity: titleOpacity, y: titleY }}>
         <p className="flex items-center gap-3 text-xs text-white/75" style={mono}>
-          <span className="text-[#ff5c00]">0{index + 1}</span>
+          <span className="text-[#ff6000]">0{index + 1}</span>
           <span aria-hidden className="h-px w-8 bg-white/50" />
           {s.kicker}
         </p>

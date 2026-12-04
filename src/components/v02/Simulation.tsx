@@ -124,7 +124,7 @@ export function Simulation() {
           />
           <figure className="relative aspect-[16/7] overflow-hidden rounded-[20px] lg:col-span-5">
             <Image src={shot.still} alt="" fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" style={{ objectPosition: "60% 40%" }} />
-            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#202221] via-[#202221]/55 to-[#202221]/5" />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#161b22] via-[#161b22]/55 to-[#161b22]/5" />
             <figcaption className="absolute inset-x-0 bottom-0 p-5 text-[15px] leading-snug text-white">
               {DEMAND.text}
               <span className="v2-mono mt-1 block text-[11px] text-white/60">Imagem ilustrativa · cenário fictício</span>
@@ -137,8 +137,8 @@ export function Simulation() {
           {STEPS.map((s, i) => (
             <li key={s} aria-current={i === step ? "step" : undefined} className="flex flex-col gap-2">
               <span className="relative block h-px w-full bg-line-strong">
-                <span className="absolute inset-0 origin-left bg-[#202221] transition-transform duration-500" style={{ transform: `scaleX(${i <= step ? 1 : 0})` }} />
-                <span className={`absolute -top-[4px] left-0 h-[9px] w-[9px] rounded-full border ${i === step ? "border-[#ff5c00] bg-[#ff5c00]" : i < step ? "border-[#202221] bg-[#202221]" : "border-line-strong bg-background"}`} />
+                <span className="absolute inset-0 origin-left bg-[#082c9c] transition-transform duration-500" style={{ transform: `scaleX(${i <= step ? 1 : 0})` }} />
+                <span className={`absolute -top-[4px] left-0 h-[9px] w-[9px] rounded-full border ${i === step ? "border-[#ff6000] bg-[#ff6000]" : i < step ? "border-[#082c9c] bg-[#082c9c]" : "border-line-strong bg-background"}`} />
               </span>
               <span className={`pt-2 text-sm leading-tight ${i === step ? "font-medium" : "text-muted"}`}>
                 <span className="v2-mono mr-2 text-[11px]">0{i + 1}</span>
@@ -150,7 +150,7 @@ export function Simulation() {
 
         <div className="mt-8 grid gap-4 lg:grid-cols-12">
           {/* tela da etapa */}
-          <div className="theme-light rounded-[20px] border border-line bg-[#e7e7e3] p-5 md:p-7 lg:col-span-7">
+          <div className="theme-light rounded-[20px] border border-line bg-[#e9ebee] p-5 shadow-[0_24px_50px_-36px_rgba(7,20,38,.5)] md:p-7 lg:col-span-7">
             {step === 0 && (
               <div className="flex flex-col gap-5">
                 <div>
@@ -295,11 +295,11 @@ export function Simulation() {
           </div>
 
           {/* registro do assistente */}
-          <aside className="flex flex-col rounded-[20px] border border-line bg-[#fbfbf9] lg:col-span-5" aria-label="Registro do assistente">
+          <aside className="flex flex-col rounded-[20px] border border-line bg-[#fbfcfc] lg:col-span-5" aria-label="Registro do assistente">
             <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
               <span className="font-medium">Registro do assistente</span>
               <span className="v2-mono flex items-center gap-2 text-[11px] text-muted">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#ff5c00]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#ff6000]" />
                 Simulação roteirizada
               </span>
             </div>
