@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve(__dirname),
   },
+  // A V02 passou a ser a página principal; o endereço antigo continua valendo.
+  async redirects() {
+    return [{ source: "/v02", destination: "/", permanent: false }];
+  },
 };
 
 export default nextConfig;

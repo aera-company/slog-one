@@ -2,9 +2,9 @@
 
 Apresentação interativa **SLOG CLEAN SERVICES × AERA** para a reunião de 08/12/2026. Protótipo com dados de demonstração fictícios, não o sistema operacional.
 
-## V02 · Soft Industrial Intelligence (branch `v02`, rota `/v02`)
+## V02 · Soft Industrial Intelligence (branch `v02`, rota `/`)
 
-Reformulação criativa, comercial e de UX. A V01 continua em `/` e na `main` (tag `v01`). Direção e copy em `../BRAND/Creative_Direction/V02/`.
+Reformulação criativa, comercial e de UX. A V01 continua em `/v01` e na `main` (tag `v01`). `/v02` redireciona para `/`. Direção e copy em `../BRAND/Creative_Direction/V02/`.
 
 | # | Seção | Arquivo |
 |---|---|---|
@@ -26,7 +26,7 @@ Reformulação criativa, comercial e de UX. A V01 continua em `/` e na `main` (t
 - **Navegação**: `V2Header` some na hero e na animação assinatura (`data-v2-immersive`).
 - `/direcao` é a prancha interna de direção criativa.
 
-## V01 (rota `/`, no ar)
+## V01 (rota `/v01`)
 
 **Segunda rodada de 04/12:** 8 seções em vez de 16, texto em português (inglês só pontual), base clara com blocos nas cores da marca, parallax, uma seção de rolagem horizontal e ícones clicáveis. Beyond Technology saiu: o foco é o sistema.
 
