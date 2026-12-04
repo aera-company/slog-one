@@ -64,6 +64,7 @@ export function SiteHeader() {
       </div>
 
       <dialog
+        data-lenis-prevent
         ref={dialogRef}
         aria-label="Seções da apresentação"
         className="theme-white m-0 ml-auto h-dvh max-h-none w-full max-w-md bg-white p-0 text-foreground"

@@ -452,3 +452,114 @@ dialog::backdrop {
     display: none;
   }
 }
+
+/* ============================================================
+   V02 · SOFT INDUSTRIAL INTELLIGENCE
+   Tudo dentro de .v2 herda os tokens novos: mineral, soft white,
+   titânio, carbono e um único sinal laranja (o do logo). Os temas
+   antigos são remapeados para que os componentes da demonstração
+   mudem de pele sem mudar de lógica.
+   ============================================================ */
+.v2,
+.v2 .theme-light,
+.v2 .theme-white {
+  --mineral: #e7e7e3;
+  --soft-white: #f5f5f2;
+  --paper: #fbfbf9;
+  --titanium: #c5c7c5;
+  --steel: #6b6f6c;
+  --carbon: #202221;
+  --signal: #ff5c00;
+  --ink: #202221;
+  --slog-blue: #202221; /* azul oficial só existe dentro do logotipo */
+  --slog-orange: #ff5c00;
+  --industrial-white: #f5f5f2;
+
+  --background: var(--mineral);
+  --foreground: var(--carbon);
+  --muted: #5f6360;
+  --line: rgba(32, 34, 33, 0.13);
+  --line-strong: rgba(32, 34, 33, 0.32);
+  --surface: var(--soft-white);
+  --surface-2: #dcdcd7;
+  --accent: var(--carbon);
+  --accent-text: var(--carbon);
+  --on-accent: #ffffff;
+  --focus: var(--carbon);
+  --ok: #2f7d5b;
+  --warn: #8a5a0c;
+  --alert: #b3392b;
+}
+.v2 .theme-white {
+  --background: var(--soft-white);
+  --surface: var(--paper);
+}
+.v2 .theme-dark,
+.v2 .theme-blue {
+  --background: var(--carbon);
+  --foreground: #f5f5f2;
+  --muted: #b9bcb8;
+  --line: rgba(245, 245, 242, 0.16);
+  --line-strong: rgba(245, 245, 242, 0.4);
+  --surface: rgba(245, 245, 242, 0.06);
+  --surface-2: rgba(245, 245, 242, 0.12);
+  --accent: #f5f5f2;
+  --accent-text: #f5f5f2;
+  --on-accent: var(--carbon);
+  --focus: #f5f5f2;
+}
+.v2 {
+  background: var(--soft-white);
+  color: var(--carbon);
+}
+.v2 .font-display {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-stretch: normal;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+}
+.v2 .label-mono {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12px;
+}
+.v2 .field {
+  border-radius: 10px;
+  background: var(--paper);
+}
+/* botões viram pílula; cartões ganham canto mais aberto */
+.v2 .min-h-11.rounded-md,
+.v2 .min-h-12.rounded-md {
+  border-radius: 9999px;
+}
+.v2 .rounded-lg {
+  border-radius: 14px;
+}
+.v2 .rounded-xl {
+  border-radius: 18px;
+}
+.v2-accent {
+  font-family: var(--font-accent), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.v2-mono {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+.v2-shadow {
+  box-shadow: 0 24px 60px -32px rgba(32, 34, 33, 0.28);
+}
+@keyframes v2-panel-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+.v2-panel-in {
+  animation: v2-panel-in 0.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}

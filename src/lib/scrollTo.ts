@@ -9,7 +9,7 @@ export function scrollToId(id: string) {
   else el.scrollIntoView({ block: "start" });
 }
 
-export type DemoTab = "central" | "pessoas" | "propostas" | "operacao" | "receita" | "ativos";
+export type DemoTab = "central" | "pessoas" | "propostas" | "operacao" | "receita" | "ativos" | "assistente";
 export const DEMO_TAB_EVENT = "slog:demo-tab";
 
 /** Abre uma aba da demonstração a partir de qualquer ponto da página. */

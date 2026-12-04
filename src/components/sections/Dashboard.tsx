@@ -297,7 +297,7 @@ function span(o: Operation, idx: number) {
   return { start, end: addDays(start, o.totalDays) };
 }
 
-function OpsCalendar({ className = "" }: { className?: string }) {
+export function OpsCalendar({ className = "", title = "Quem está onde", hint = "Operações em campo e próximas. Toque em uma barra." }: { className?: string; title?: string; hint?: string }) {
   const rows = useMemo(() => {
     let planned = 0;
     return OPERATIONS.filter((o) => ["execucao", "mobilizacao", "planejamento"].includes(o.status)).map((o) => {
@@ -317,8 +317,8 @@ function OpsCalendar({ className = "" }: { className?: string }) {
     <section aria-label="Operações no calendário" className={`rounded-xl border border-line bg-surface p-5 ${className}`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h4 className="font-semibold">Quem está onde</h4>
-          <p className="text-sm text-muted">Operações em campo e próximas. Toque em uma barra.</p>
+          <h4 className="font-semibold">{title}</h4>
+          <p className="text-sm text-muted">{hint}</p>
         </div>
         <div className="flex flex-wrap gap-3 text-xs text-muted">
           <span className="flex items-center gap-1.5">
@@ -410,7 +410,7 @@ function OpsCalendar({ className = "" }: { className?: string }) {
 }
 
 /* ---------- item de atenção ---------- */
-function Attention({ tone, icon, title, detail, tab }: { tone: "alert" | "warn" | "ok"; icon: Parameters<typeof Icon>[0]["name"]; title: string; detail: string; tab?: DemoTab }) {
+export function Attention({ tone, icon, title, detail, tab }: { tone: "alert" | "warn" | "ok"; icon: Parameters<typeof Icon>[0]["name"]; title: string; detail: string; tab?: DemoTab }) {
   const color = tone === "alert" ? "bg-alert/10 text-alert" : tone === "warn" ? "bg-[#fff0e0] text-[#9a4200]" : "bg-ok/10 text-ok";
   const inner = (
     <>

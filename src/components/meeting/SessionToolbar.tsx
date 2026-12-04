@@ -103,7 +103,7 @@ export function SessionToolbar() {
         </p>
       )}
 
-      <dialog ref={dialogRef} aria-labelledby="reset-title" className="theme-light m-auto max-w-md rounded-lg bg-white p-0 text-carbon">
+      <dialog data-lenis-prevent ref={dialogRef} aria-labelledby="reset-title" className="theme-light m-auto max-w-md rounded-lg bg-white p-0 text-carbon">
         <form method="dialog" className="flex flex-col gap-4 p-6">
           <h3 id="reset-title" className="text-lg font-semibold">
             Limpar todos os registros?

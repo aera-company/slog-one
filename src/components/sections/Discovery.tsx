@@ -17,9 +17,9 @@ const STATUS_TONE: Record<DiscoveryStatus, "neutral" | "warn" | "ok" | "accent">
 };
 
 /* 13 · DISCOVERY · checklist editável, persistido localmente */
-export function Discovery() {
+export function Discovery({ fixedDept }: { fixedDept?: string } = {}) {
   const { session, updateDiscovery, updateMeeting } = useMeetingSession();
-  const [dept, setDept] = useState<string>("todos");
+  const [dept, setDept] = useState<string>(fixedDept ?? "todos");
   const [status, setStatus] = useState<StatusFilter>("todos");
   const [priority, setPriority] = useState<Priority | "todas">("todas");
   const [q, setQ] = useState("");
@@ -48,7 +48,7 @@ export function Discovery() {
     <>
       <div className="flex flex-col gap-6">
         {/* progresso */}
-        <div className="grid gap-6 lg:grid-cols-12">
+        <div className={fixedDept ? "hidden" : "grid gap-6 lg:grid-cols-12"}>
           <div className="flex flex-col gap-3 rounded-lg border border-line bg-surface p-5 lg:col-span-5">
             <div className="flex items-baseline justify-between">
               <span className="label-mono text-muted">Progresso geral</span>
@@ -124,7 +124,7 @@ export function Discovery() {
 
         {/* filtros */}
         <div className="grid gap-3 rounded-lg border border-line bg-surface p-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
+          <div className={fixedDept ? "hidden" : ""}>
             <FieldLabel htmlFor="f-dept">Área</FieldLabel>
             <select id="f-dept" className="field" value={dept} onChange={(e) => setDept(e.target.value)}>
               <option value="todos">Todas as áreas</option>

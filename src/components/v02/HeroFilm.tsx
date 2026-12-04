@@ -103,6 +103,7 @@ export function HeroFilm() {
     <section
       ref={sectionRef}
       id="inicio"
+      data-v2-immersive
       aria-labelledby="hero-title"
       className="relative bg-[#202221] text-[#f5f5f2]"
       style={reduced ? undefined : { height: `calc(100svh * ${(1 + (N * SCREENS_PER_SHOT) / (1 - TAIL)).toFixed(2)})` }}

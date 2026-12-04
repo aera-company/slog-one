@@ -11,6 +11,7 @@ App derivado de `../new-3d-landingbase` (Next.js 16 + React 19 + Tailwind v4 + L
 - **Texto**: sentence case nos títulos, sem travessão em texto visível, PT-BR no conteúdo e títulos conceituais em inglês.
 - **CSS**: classes de componente ficam em `@layer components`. CSS sem layer vence os utilitários do Tailwind v4.
 - **Mídia**: assets aprovados vão para `public/media` e são ligados em `src/content/media.ts` (ver `../ASSET_MANIFEST.md`).
+- **V02**: fica em `/v02` e em `src/components/v02`, na branch `v02`. A pele vem da classe `.v2` em `globals.css`. Não levar falas da reunião para a V02. Merge na `main` e deploy só com ordem do Tiago.
 - **Publicação**: nada de deploy ou repositório sem ordem do Tiago. A seção "O que ouvimos" tem falas da reunião: só publicar com autenticação.
 - **Direção do Tiago (04/12)**: sem fundo azul escuro, pouco inglês, menos texto, experiência dinâmica (parallax, rolagem horizontal, ícones clicáveis), foco no sistema (nada de marca ou marketing), painel com gráficos.
 
