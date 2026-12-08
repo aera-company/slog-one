@@ -16,12 +16,12 @@ export type DataRoomItem = { id: string; text: string };
 
 export const DEPARTMENTS: Department[] = [
   { id: "comercial", code: "07.1", name: "Comercial", interlocutors: "Felipe" },
-  { id: "operacoes", code: "07.2", name: "Operações", interlocutors: "Pedro e supervisores" },
-  { id: "pessoas", code: "07.3", name: "Pessoas e mobilização", interlocutors: "Jhonny, Anderson e RH" },
+  { id: "operacoes", code: "07.2", name: "Operações", interlocutors: "Pedro (coordenação) e supervisores" },
+  { id: "pessoas", code: "07.3", name: "Pessoas e mobilização", interlocutors: "Anderson, Jhony e RH" },
   { id: "ativos", code: "07.4", name: "Ativos, compras e estoque", interlocutors: "Pedro e responsáveis" },
-  { id: "financeiro", code: "07.5", name: "Medição e financeiro", interlocutors: "Andrea e comercial" },
+  { id: "financeiro", code: "07.5", name: "Medição e financeiro", interlocutors: "Andrea e Alberto" },
   { id: "qhse", code: "07.6", name: "QHSE e documentação", interlocutors: "QHSE" },
-  { id: "diretoria", code: "07.7", name: "Diretoria e TI", interlocutors: "Diretoria" },
+  { id: "diretoria", code: "07.7", name: "Diretoria e TI", interlocutors: "Alberto e diretoria" },
 ];
 
 export const DISCOVERY_QUESTIONS: DiscoveryQuestion[] = [
@@ -93,6 +93,29 @@ export const DATAROOM_ITEMS: DataRoomItem[] = [
   { id: "DR-16", text: "Fluxo financeiro, centros de custos e benefícios; sem credenciais." },
   { id: "DR-17", text: "Logo vetorial, manual de marca se houver, materiais institucionais e fotos/vídeos autorizados." },
 ];
+
+/* Estado inicial (reunião com o time em 08/12). Só status e nota curta,
+   sem conteúdo das planilhas. Sessões já salvas no navegador não mudam. */
+export const INITIAL_DISCOVERY: Record<string, { status: "pendente" | "em_discussao" | "validado" | "nao_aplicavel"; notes?: string }> = {
+  "COM-02": { status: "em_discussao", notes: "Forms e app de propostas demonstrados em 08/12." },
+  "OPS-01": { status: "em_discussao", notes: "Fluxo apresentado: aceite, OS, fila, RDO, certificado e RT." },
+  "OPS-02": { status: "em_discussao", notes: "RDO com modelo fixo; modelo recebido." },
+  "OPS-06": { status: "validado", notes: "Celular ou notebook; precisa funcionar sem sinal." },
+  "PES-01": { status: "em_discussao", notes: "Escala e fila operacional em planilha; recebidas." },
+  "PES-05": { status: "em_discussao", notes: "Controle de validade é o foco." },
+  "PES-06": { status: "em_discussao", notes: "Convocação com resposta SIM ou NÃO." },
+  "DIR-01": { status: "em_discussao", notes: "Prioridade inicial: equipe." },
+  "DIR-03": { status: "em_discussao", notes: "Google Workspace, Apps Script e painel em Lovable." },
+};
+
+export const INITIAL_DATAROOM: Record<string, { status: "a_solicitar" | "solicitado" | "recebido" | "em_analise" | "nao_aplicavel"; notes?: string }> = {
+  "DR-02": { status: "recebido", notes: "Forms e respostas, 08/12." },
+  "DR-03": { status: "em_analise", notes: "Catálogo de serviços e procedimentos recebido; preços não." },
+  "DR-05": { status: "em_analise", notes: "Modelo de RDO recebido." },
+  "DR-09": { status: "recebido", notes: "Escala e fila operacional, 08/12." },
+  "DR-15": { status: "solicitado", notes: "PR-OPE-011 e PR-OPE-025." },
+  "DR-17": { status: "solicitado", notes: "Manual de marca." },
+};
 
 export const DISCOVERY_STATUS = [
   { id: "pendente", label: "Pendente" },

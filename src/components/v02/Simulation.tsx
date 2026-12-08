@@ -4,39 +4,47 @@ import { useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { Accent, SectionHead } from "@/components/v02/ui";
 import { Btn, Tag } from "@/components/ui/primitives";
-import { ProposalGenerator } from "@/components/demo/ProposalGenerator";
 import { PROFESSIONALS, ROLES } from "@/data/demo";
 import { EMERGENCY_DEMAND } from "@/data/scenario";
 import { HERO_FILM } from "@/content/heroFilm";
 import { evaluate, matchTeam, suggestSelection } from "@/lib/teamMatch";
-import { brl2, dateBR } from "@/lib/format";
+import { dateBR } from "@/lib/format";
 import type { Professional } from "@/lib/types";
 
 /* ============================================================
-   04 · SIMULAÇÃO COMERCIAL E OPERACIONAL
-   Seis etapas, da demanda à aprovação. O assistente aparece como um
-   registro rastreável: cada linha traz a origem do dado. Simulação
-   sobre dados de demonstração: nada é enviado, mobilizado ou aprovado.
+   04 · SIMULAÇÃO · SÁBADO À NOITE (V4)
+   Fluxo real do time (08/12): proposta aceita → OS com número único →
+   fila operacional por ciclos → convocação por WhatsApp (SIM / NÃO) →
+   liberação. O assistente aparece como registro rastreável. Dados de
+   demonstração: nada é enviado, mobilizado ou aprovado.
    ============================================================ */
 type Entry = { text: string; source: string };
 
-const STEPS = ["Recebimento da demanda", "Consulta de equipe", "Confirmação de disponibilidade", "Elaboração da proposta", "Abertura da operação", "Revisão e aprovação"] as const;
+const STEPS = ["Proposta aceita", "Abertura da OS", "Fila operacional", "Convocação", "Liberação"] as const;
 
 const DEMAND = {
+  proposal: "PROP-20261212-0071",
+  os: "0071/2026",
   client: "Cliente Demo A",
   unit: "FPSO Demo Alfa",
-  text: "Solicitação de equipe para limpeza de tanque em espaço confinado, com embarque previsto para o dia seguinte e duração estimada de sete dias.",
+  text: "Sábado, 19:40. Equipe para limpeza de tanque em espaço confinado, embarque domingo às 06:00, estimativa de sete dias.",
 };
 
-const DECLINER_INDEX = 4; // um profissional indisponível na simulação
-const FIRST: Entry = { text: "Demanda registrada. Requisitos identificados: 1 supervisor, 1 técnico de segurança, 3 ajudantes e 1 resgatista.", source: "Solicitação do cliente" };
+const DECLINER_INDEX = 4; // um profissional responde NÃO na simulação
+const FIRST: Entry = { text: `Proposta ${DEMAND.proposal} marcada como aceita. Requisitos: 1 supervisor, 1 técnico de segurança, 3 ajudantes e 1 resgatista.`, source: "Forms de proposta" };
+
+/* Indicadores fictícios da fila: quem trabalhou menos no ciclo vem primeiro. */
+const CYCLE_WORKED = [6, 9, 11, 13, 14, 16];
+function queueStats(index: number) {
+  const worked = CYCLE_WORKED[index % CYCLE_WORKED.length];
+  return { worked, restLeft: Math.max(0, 6 - Math.round(worked / 3)), offDays: Math.max(2, 12 - worked) };
+}
 
 export function Simulation() {
   const [step, setStep] = useState(0);
   const [log, setLog] = useState<Entry[]>([FIRST]);
-  const [responses, setResponses] = useState<Record<string, "aguardando" | "confirmou" | "recusou">>({});
+  const [responses, setResponses] = useState<Record<string, "aguardando" | "sim" | "nao">>({});
   const [backupIncluded, setBackupIncluded] = useState(false);
-  const [draft, setDraft] = useState<{ total: number; version: number } | null>(null);
   const logRef = useRef<HTMLOListElement | null>(null);
 
   const matches = useMemo(() => matchTeam(PROFESSIONALS, EMERGENCY_DEMAND), []);
@@ -44,6 +52,7 @@ export function Simulation() {
   const byId = useMemo(() => new Map(PROFESSIONALS.map((p) => [p.id, p])), []);
   const decliner = suggested[DECLINER_INDEX];
   const needed = EMERGENCY_DEMAND.requirements.reduce((a, r) => a + r.count, 0);
+  const embark = `${dateBR(EMERGENCY_DEMAND.start).slice(0, 5)}, às 06h`;
 
   // profissional em folga que retorna antes do embarque e atende aos requisitos
   const backup: Professional | undefined = useMemo(() => {
@@ -59,49 +68,49 @@ export function Simulation() {
     });
   };
 
-  const confirmed = Object.values(responses).filter((r) => r === "confirmou").length + (backupIncluded ? 1 : 0);
+  const confirmed = Object.values(responses).filter((r) => r === "sim").length + (backupIncluded ? 1 : 0);
+  const waiting = Object.values(responses).length > 0 && Object.values(responses).every((r) => r === "aguardando");
 
+  const openOs = () => {
+    add({ text: `OS ${DEMAND.os} gerada e ligada à proposta ${DEMAND.proposal}. O número é reservado uma única vez: se outro pedido chegar no mesmo minuto, recebe o seguinte.`, source: "Planilha de operações" });
+    setStep(1);
+  };
   const consult = () => {
     const excluded = matches.flatMap((m) => m.excluded).length;
     add({
-      text: `${suggested.length} profissionais elegíveis para o período. ${excluded} disponíveis não atendem aos requisitos por qualificação vencida ou ausente.`,
-      source: "Cadastro e matriz de treinamentos",
+      text: `Fila consultada: ${suggested.length} profissionais elegíveis, ordenados por dias trabalhados no ciclo e folgas restantes. ${excluded} disponíveis ficaram de fora por certificado vencido ou ausente.`,
+      source: "Escala, fila operacional e validades",
     });
-    setStep(1);
+    setStep(2);
   };
-  const request = () => {
+  const convoke = () => {
     const r: Record<string, "aguardando"> = {};
     suggested.forEach((id) => (r[id] = "aguardando"));
     setResponses(r);
-    add({ text: "Pedidos de confirmação registrados. Em produção, o envio ocorre por canal oficial, com consentimento.", source: "Simulação" });
-    setStep(2);
+    add({ text: `Convocação preparada para ${suggested.length} pessoas. Em produção, a mensagem sai pelo WhatsApp da SLOG CLEAN e a resposta volta para a escala.`, source: "Simulação" });
+    setStep(3);
   };
   const answers = () => {
-    const r: Record<string, "confirmou" | "recusou"> = {};
-    suggested.forEach((id) => (r[id] = id === decliner ? "recusou" : "confirmou"));
+    const r: Record<string, "sim" | "nao"> = {};
+    suggested.forEach((id) => (r[id] = id === decliner ? "nao" : "sim"));
     setResponses(r);
     add({
-      text: `${suggested.length - 1} confirmações recebidas. ${byId.get(decliner)?.name ?? "Um profissional"} indisponível.${backup ? ` Alternativa identificada: ${backup.name}, com retorno de folga antes do embarque, sujeito à liberação do RH.` : ""}`,
-      source: "Escala e respostas",
+      text: `${suggested.length - 1} responderam SIM. ${byId.get(decliner)?.name ?? "Um profissional"} respondeu NÃO.${backup ? ` Próximo da fila: ${backup.name}, com retorno de folga antes do embarque.` : ""}`,
+      source: "Respostas do WhatsApp",
     });
   };
   const include = () => {
     setBackupIncluded(true);
-    add({ text: `Equipe completa: ${needed} de ${needed}. A liberação da mobilização permanece com o responsável.`, source: "Liberação do RH" });
+    add({ text: `${backup?.name ?? "Substituto"} respondeu SIM. Equipe completa: ${needed} de ${needed}. Escala atualizada para o período.`, source: "Respostas do WhatsApp" });
   };
-  const onDraft = (s: { total: number; version: number }) => {
-    setDraft(s);
-    add({ text: `Rascunho de proposta v${s.version} gerado em diária: ${brl2(s.total)}. Sujeito a revisão comercial.`, source: "Tabela de preços de demonstração" });
-  };
-  const open = () => {
-    add({ text: "Operação DEMO-0049 aberta como rascunho. Pendências: aceite do cliente, documentação de segurança revisada e liberação da mobilização.", source: "Operações" });
+  const release = () => {
+    add({ text: "Mobilização pronta para liberação. Pendências: documentação de segurança revisada e logística de embarque.", source: "Operações" });
     setStep(4);
   };
   const reset = () => {
     setStep(0);
     setResponses({});
     setBackupIncluded(false);
-    setDraft(null);
     setLog([FIRST]);
   };
 
@@ -113,14 +122,14 @@ export function Simulation() {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <SectionHead
             className="lg:col-span-7"
-            n="04"
-            label="Simulação comercial e operacional"
+            n="05"
+            label="Simulação · sábado à noite"
             title={
               <span id="simulacao-title">
-                Da demanda comercial à <Accent>mobilização</Accent> operacional.
+                Da proposta aceita à equipe <Accent>confirmada</Accent>.
               </span>
             }
-            lead="Conheça como a integração entre Comercial, Operações e Gestão de Pessoas pode agilizar a resposta ao cliente, a elaboração de propostas e o planejamento de novas operações."
+            lead="O caminho que hoje passa pelo Forms, pela planilha de operações, pela fila e por ligações, feito em um fluxo só. Cada passo deixa registro, e a decisão continua com o time."
           />
           <figure className="relative aspect-[16/7] overflow-hidden rounded-[20px] lg:col-span-5">
             <Image src={shot.still} alt="" fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" style={{ objectPosition: "60% 40%" }} />
@@ -133,7 +142,7 @@ export function Simulation() {
         </div>
 
         {/* trilho de etapas */}
-        <ol className="mt-12 grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-3 lg:grid-cols-6" aria-label="Etapas da simulação">
+        <ol className="mt-12 grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-3 lg:grid-cols-5" aria-label="Etapas da simulação">
           {STEPS.map((s, i) => (
             <li key={s} aria-current={i === step ? "step" : undefined} className="flex flex-col gap-2">
               <span className="relative block h-px w-full bg-line-strong">
@@ -154,7 +163,7 @@ export function Simulation() {
             {step === 0 && (
               <div className="flex flex-col gap-5">
                 <div>
-                  <p className="v2-mono text-xs text-muted">Demanda recebida</p>
+                  <p className="v2-mono text-xs text-muted">{DEMAND.proposal} · aceita</p>
                   <h3 className="mt-1 text-[28px] font-light tracking-[-0.025em]">
                     {DEMAND.client} · {DEMAND.unit}
                   </h3>
@@ -169,30 +178,63 @@ export function Simulation() {
                     </li>
                   ))}
                 </ul>
-                <Btn variant="primary" onClick={consult} className="self-start">
-                  Consultar equipe
+                <Btn variant="primary" onClick={openOs} className="self-start">
+                  Abrir OS
                 </Btn>
               </div>
             )}
 
             {step === 1 && (
               <div className="flex flex-col gap-5">
-                <h3 className="text-[28px] font-light tracking-[-0.025em]">Equipe sugerida</h3>
+                <div>
+                  <p className="v2-mono text-xs text-muted">Ordem de serviço</p>
+                  <h3 className="mt-1 text-[28px] font-light tracking-[-0.025em]">OS {DEMAND.os}</h3>
+                </div>
+                <dl className="grid gap-3 text-sm sm:grid-cols-3">
+                  <Field k="Proposta" v={DEMAND.proposal} />
+                  <Field k="Cliente" v={DEMAND.client} />
+                  <Field k="Embarcação" v={DEMAND.unit} />
+                </dl>
                 <List>
-                  {suggested.map((id) => {
-                    const p = byId.get(id)!;
-                    return <Row key={id} name={p.name} role={ROLES[p.role]} tag={<Tag>Elegível · não confirmado</Tag>} />;
-                  })}
+                  {[
+                    ["Número gerado uma única vez, sem duplicar", "Garantido"],
+                    ["Cliente e embarcação escolhidos do cadastro", "Garantido"],
+                    ["Datas conferidas (término depois do início)", "Garantido"],
+                  ].map(([a, b]) => (
+                    <Row key={a} name={a} tag={<Tag tone="ok">{b}</Tag>} />
+                  ))}
                 </List>
-                <Btn variant="primary" onClick={request} className="self-start">
-                  Solicitar confirmação
+                <Btn variant="primary" onClick={consult} className="self-start">
+                  Consultar a fila
                 </Btn>
               </div>
             )}
 
             {step === 2 && (
               <div className="flex flex-col gap-5">
-                <h3 className="text-[28px] font-light tracking-[-0.025em]">Confirmação de disponibilidade</h3>
+                <h3 className="text-[28px] font-light tracking-[-0.025em]">Fila operacional</h3>
+                <List>
+                  {suggested.map((id, i) => {
+                    const p = byId.get(id)!;
+                    const q = queueStats(i);
+                    return <Row key={id} name={p.name} role={`${ROLES[p.role]} · ${q.worked} dias no ciclo · ${q.offDays} dias fora`} tag={<Tag>Elegível · não convocado</Tag>} />;
+                  })}
+                </List>
+                <p className="text-sm leading-relaxed text-muted">Ordem pela regra da fila: dias trabalhados no ciclo, folgas restantes e dias fora de operação. Certificado vencido tira a pessoa da lista.</p>
+                <Btn variant="primary" onClick={convoke} className="self-start">
+                  Convocar por WhatsApp
+                </Btn>
+              </div>
+            )}
+
+            {step === 3 && (
+              <div className="flex flex-col gap-5">
+                <h3 className="text-[28px] font-light tracking-[-0.025em]">Convocação</h3>
+                <div className="max-w-[420px] rounded-[16px] rounded-tl-[4px] bg-[#dcf8c6] p-4 text-[15px] leading-relaxed text-[#111b21] shadow-[0_6px_16px_-12px_rgba(0,0,0,.5)]">
+                  <span className="v2-mono block text-[11px] text-[#075e54]">SLOG CLEAN · Convocação</span>
+                  Embarque no dia {embark}. {DEMAND.unit}, limpeza de tanque, 7 dias.
+                  <span className="mt-2 block font-medium">Confirma? Responda SIM ou NÃO.</span>
+                </div>
                 <List>
                   {suggested.map((id) => {
                     const p = byId.get(id)!;
@@ -202,91 +244,49 @@ export function Simulation() {
                         key={id}
                         name={p.name}
                         role={ROLES[p.role]}
-                        tag={<Tag tone={r === "confirmou" ? "ok" : r === "recusou" ? "alert" : "neutral"}>{r === "confirmou" ? "Confirmado" : r === "recusou" ? "Indisponível" : "Aguardando"}</Tag>}
+                        tag={<Tag tone={r === "sim" ? "ok" : r === "nao" ? "alert" : "neutral"}>{r === "sim" ? "SIM" : r === "nao" ? "NÃO" : "Aguardando"}</Tag>}
                       />
                     );
                   })}
-                  {backupIncluded && backup && <Row name={backup.name} role={`${ROLES[backup.role]} · retorno de folga`} tag={<Tag tone="ok">Confirmado · liberado pelo RH</Tag>} />}
+                  {backupIncluded && backup && <Row name={backup.name} role={`${ROLES[backup.role]} · próximo da fila`} tag={<Tag tone="ok">SIM</Tag>} />}
                 </List>
                 <p className="text-sm text-muted" aria-live="polite">
                   {confirmed} de {needed} confirmados.
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  {Object.values(responses).every((r) => r === "aguardando") && (
+                  {waiting && (
                     <Btn variant="primary" onClick={answers}>
                       Simular respostas
                     </Btn>
                   )}
-                  {responses[decliner] === "recusou" && backup && !backupIncluded && (
+                  {responses[decliner] === "nao" && backup && !backupIncluded && (
                     <Btn variant="primary" onClick={include}>
-                      Incluir alternativa liberada pelo RH
+                      Convocar o próximo da fila
                     </Btn>
                   )}
                   {confirmed >= needed && (
-                    <Btn variant="primary" onClick={() => setStep(3)}>
-                      Elaborar proposta
+                    <Btn variant="primary" onClick={release}>
+                      Seguir para liberação
                     </Btn>
                   )}
                 </div>
-              </div>
-            )}
-
-            {step === 3 && (
-              <div className="flex flex-col gap-5">
-                <h3 className="text-[28px] font-light tracking-[-0.025em]">Elaboração da proposta</h3>
-                <ProposalGenerator
-                  idPrefix="sim-pg"
-                  compact
-                  onDraft={onDraft}
-                  preset={{ clientId: "demo-a", service: "Limpeza de tanque", setting: "offshore", modality: "diaria", days: 7, crew: { supervisor: 1, tecnico_seguranca: 1, ajudante: 3, resgatista: 1 }, includeReport: true }}
-                />
-                <Btn variant="primary" disabled={!draft} onClick={open} className="self-start">
-                  {draft ? "Abrir operação" : "Gere o rascunho para continuar"}
-                </Btn>
               </div>
             )}
 
             {step === 4 && (
               <div className="flex flex-col gap-5">
-                <div>
-                  <p className="v2-mono text-xs text-muted">Nova operação · rascunho</p>
-                  <h3 className="mt-1 text-[28px] font-light tracking-[-0.025em]">DEMO-0049 · {DEMAND.unit}</h3>
-                </div>
-                <dl className="grid gap-3 text-sm sm:grid-cols-3">
-                  <Field k="Embarque" v={`${dateBR(EMERGENCY_DEMAND.start)} · 06:00`} />
-                  <Field k="Equipe" v={`${needed} confirmados`} />
-                  <Field k="Proposta" v={draft ? `v${draft.version} · ${brl2(draft.total)}` : "pendente"} />
-                </dl>
-                <List>
-                  {[
-                    ["Aceite do cliente e pedido de compra", "Aguardando"],
-                    ["Documentação de segurança revisada por QHSE", "Pendente"],
-                    ["Liberação da mobilização", "Pendente"],
-                    ["Logística de embarque", "A confirmar"],
-                  ].map(([a, b]) => (
-                    <Row key={a} name={a} tag={<Tag tone="warn">{b}</Tag>} />
-                  ))}
-                </List>
-                <Btn variant="primary" onClick={() => setStep(5)} className="self-start">
-                  Seguir para revisão
-                </Btn>
-              </div>
-            )}
-
-            {step === 5 && (
-              <div className="flex flex-col gap-5">
                 <h3 className="text-[28px] font-light tracking-[-0.025em]">O que permanece com as pessoas</h3>
                 <List>
                   {[
-                    ["Preço final, condições e validade", "Comercial"],
-                    ["Elegibilidade final, aptidão e descanso", "RH e QHSE"],
-                    ["Emissão de permissão de trabalho e liberação de atividade crítica", "Profissional responsável"],
-                    ["Envio da proposta e comunicação com o cliente", "Comercial"],
+                    ["Liberação da mobilização", "Coordenação de operações"],
+                    ["Aptidão, descanso e documentação de segurança", "RH e QHSE"],
+                    ["Permissão de trabalho e liberação de espaço confinado", "Profissional responsável"],
+                    ["Logística de embarque e contato com o cliente", "Operações"],
                   ].map(([a, b]) => (
                     <Row key={a} name={a} tag={<Tag>{b}</Tag>} />
                   ))}
                 </List>
-                <p className="max-w-[56ch] text-sm leading-relaxed text-muted">Cada passo fica registrado com autor, horário e versão. O sistema organiza a informação e prepara os rascunhos; as decisões continuam com os responsáveis.</p>
+                <p className="max-w-[56ch] text-sm leading-relaxed text-muted">Cada passo fica registrado com autor, horário e versão. O sistema organiza a informação e prepara a convocação; as decisões continuam com os responsáveis.</p>
                 <Btn onClick={reset} className="self-start">
                   Reiniciar simulação
                 </Btn>

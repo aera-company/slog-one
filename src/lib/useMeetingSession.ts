@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { DATAROOM_ITEMS, DEPARTMENTS, DISCOVERY_QUESTIONS } from "@/data/discovery";
+import { DATAROOM_ITEMS, INITIAL_DATAROOM, INITIAL_DISCOVERY, DEPARTMENTS, DISCOVERY_QUESTIONS } from "@/data/discovery";
 import {
   STORAGE_KEY,
   createSession,
@@ -13,7 +13,13 @@ import {
   type MeetingSession,
 } from "@/lib/session";
 
-export const CATALOGS: Catalogs = { departments: DEPARTMENTS, questions: DISCOVERY_QUESTIONS, dataroom: DATAROOM_ITEMS };
+export const CATALOGS: Catalogs = {
+  departments: DEPARTMENTS,
+  questions: DISCOVERY_QUESTIONS,
+  dataroom: DATAROOM_ITEMS,
+  initialDiscovery: INITIAL_DISCOVERY,
+  initialDataroom: INITIAL_DATAROOM,
+};
 
 export type StorageState = "loading" | "ok" | "unavailable";
 

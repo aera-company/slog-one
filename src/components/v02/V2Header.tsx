@@ -8,6 +8,7 @@ import Image from "next/image";
 const LINKS = [
   { id: "oportunidades", label: "Oportunidades" },
   { id: "sistema", label: "Sistema" },
+  { id: "integridade", label: "Integridade" },
   { id: "demonstracao", label: "Demonstração" },
   { id: "simulacao", label: "Simulação" },
   { id: "implementacao", label: "Implementação" },

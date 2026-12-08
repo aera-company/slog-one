@@ -8,7 +8,14 @@ import { SYMBOL_PIECES, SYMBOL_VIEWBOX } from "@/content/symbol";
 import { openDemoTab } from "@/lib/scrollTo";
 
 const STATIONS = ["Demanda", "Proposta", "Operação", "Ordem de serviço", "Relatório", "Medição", "Faturamento"];
-const PHASE: Record<string, string> = { "Etapa 1": "Etapa 1 · Fundação operacional", "Etapa 2": "Etapa 2 · Recursos e ativos", "Etapa 3": "Etapa 3 · Desempenho do negócio", "Etapa 4": "Etapa 4 · Inteligência avançada" };
+const PHASE: Record<string, string> = {
+  "Etapa 1": "Etapa 1 · Equipe",
+  "Etapa 2": "Etapa 2 · Operação diária",
+  "Etapa 3": "Etapa 3 · Medição",
+  "Etapa 4": "Etapa 4 · Propostas",
+  "Etapa 5": "Etapa 5 · Recursos",
+  "Etapa 6": "Etapa 6 · Inteligência",
+};
 
 /* 02 · O SISTEMA
    A janela em que o símbolo acabou de encaixar. Dentro dela, a linha de
@@ -28,7 +35,7 @@ export function SystemV2() {
               Uma plataforma. Toda a operação <Accent>conectada</Accent>.
             </span>
           }
-          lead="O SLOG ONE foi concebido para integrar os diferentes departamentos da SLOG CLEAN, centralizando informações, automatizando processos e oferecendo uma visão estratégica do negócio em todas as suas etapas."
+          lead="O SLOG ONE trabalha por cima do que a SLOG CLEAN já usa: Forms, planilha de operações, escala e os scripts que o time construiu. Nada é jogado fora. O sistema organiza, conecta e protege o que já existe."
         />
 
         <div className="v2-shadow mt-12 overflow-hidden rounded-[24px] border border-line-strong bg-surface">

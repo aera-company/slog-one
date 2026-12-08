@@ -7,6 +7,7 @@ import { HeroFilm } from "@/components/v02/HeroFilm";
 import { Opportunities } from "@/components/v02/Opportunities";
 import { Signature } from "@/components/v02/Signature";
 import { SystemV2 } from "@/components/v02/SystemV2";
+import { Integrity } from "@/components/v02/Integrity";
 import { DemoV2 } from "@/components/v02/DemoV2";
 import { Simulation } from "@/components/v02/Simulation";
 import { Implementation } from "@/components/v02/Implementation";
@@ -19,7 +20,10 @@ const serif = Instrument_Serif({ variable: "--font-accent", subsets: ["latin"], 
 
 export const metadata: Metadata = { title: "SLOG ONE · SLOG CLEAN SERVICES × AERA" };
 
-/* SLOG ONE V3 · Creative Director's Cut (sobre a arquitetura da V02).
+/* SLOG ONE V4 (08/12) · conteúdo alinhado à reunião com o time, ao PDF de
+   processos e à leitura das planilhas: etapas com Equipe primeiro, bloco de
+   integridade, simulação com fila e WhatsApp. Visual da V3 preservado.
+   V3 · Creative Director's Cut (sobre a arquitetura da V02).
    Ritmo cromático SLOG CLEAN, dois creative breaks e demonstrações refinadas.
    Base: Soft Industrial Intelligence.
    Hero em filme, oportunidades, animação assinatura, sistema, demonstração,
@@ -38,6 +42,7 @@ export default function V02() {
           <CreativeBreak01 />
           <Signature />
           <SystemV2 />
+          <Integrity />
           <DemoV2 />
           <Simulation />
           <CreativeBreak02 />

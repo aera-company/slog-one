@@ -77,7 +77,7 @@ export function Immersion() {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <SectionHead
             className="lg:col-span-7"
-            n="06"
+            n="07"
             label="Imersão estratégica"
             title={
               <span id="imersao-title">

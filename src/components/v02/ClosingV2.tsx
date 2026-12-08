@@ -10,10 +10,10 @@ import { HERO_FILM } from "@/content/heroFilm";
 
 /* 07 · ENCERRAMENTO · retoma a imagem de abertura e fecha com próximos passos */
 const STEPS = [
-  { t: "Imersão departamental", d: "Sessões com cada área para registrar o processo como ele acontece hoje." },
-  { t: "Validação dos processos", d: "Fluxos, regras e exceções conferidos com quem opera." },
-  { t: "Definição de prioridades", d: "Escopo da primeira etapa e critérios de conclusão." },
-  { t: "Proposta de implementação", d: "Etapas, prazos e investimento com base no que foi validado." },
+  { t: "Material recebido", d: "Forms, escala, fila, modelo de RDO e planilha de operações já em análise." },
+  { t: "Validação com o time", d: "Anderson e Pedro conferem a ordem das etapas e as regras da fila." },
+  { t: "Etapa 1 · Equipe", d: "Escala, fila, validades, convocação e números únicos, com uma convocação real como prova." },
+  { t: "Próximas etapas", d: "RDO offline e curva S, depois medição e propostas, cada uma com critério de conclusão." },
 ];
 
 export function ClosingV2() {
@@ -29,7 +29,7 @@ export function ClosingV2() {
 
       <div className="relative mx-auto max-w-[1440px] px-5 pb-10 pt-28 md:px-10 md:pt-40">
         <p className="v2-mono flex items-center gap-3 text-xs text-white/60">
-          <span className="text-white">07</span>
+          <span className="text-white">08</span>
           <span aria-hidden className="h-px w-8 bg-white/40" />
           Encerramento
         </p>

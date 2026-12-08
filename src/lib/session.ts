@@ -55,6 +55,9 @@ export type Catalogs = {
   departments: Department[];
   questions: DiscoveryQuestion[];
   dataroom: DataRoomItem[];
+  /** Estado inicial de uma sessão nova (o que já foi visto em reunião). */
+  initialDiscovery?: Record<string, { status: DiscoveryStatus; notes?: string }>;
+  initialDataroom?: Record<string, { status: DataRoomStatus; notes?: string }>;
 };
 
 const MAX_TEXT = 4000;
@@ -70,9 +73,15 @@ export function emptyDataRoomEntry(): DataRoomEntry {
 
 export function createSession(catalogs: Catalogs, nowIso: string): MeetingSession {
   const discovery: Record<string, DiscoveryEntry> = {};
-  for (const q of catalogs.questions) discovery[q.id] = emptyDiscoveryEntry();
+  for (const q of catalogs.questions) {
+    const init = catalogs.initialDiscovery?.[q.id];
+    discovery[q.id] = { ...emptyDiscoveryEntry(), ...(init ? { status: init.status, notes: init.notes ?? "" } : {}) };
+  }
   const dataroom: Record<string, DataRoomEntry> = {};
-  for (const d of catalogs.dataroom) dataroom[d.id] = emptyDataRoomEntry();
+  for (const d of catalogs.dataroom) {
+    const init = catalogs.initialDataroom?.[d.id];
+    dataroom[d.id] = { ...emptyDataRoomEntry(), ...(init ? { status: init.status, notes: init.notes ?? "" } : {}) };
+  }
   return {
     schema: SESSION_SCHEMA,
     version: SESSION_VERSION,

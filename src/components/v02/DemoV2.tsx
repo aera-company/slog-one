@@ -15,9 +15,9 @@ import { DEMO_TAB_EVENT, type DemoTab } from "@/lib/scrollTo";
 const TABS: { id: DemoTab; label: string; icon: IconName }[] = [
   { id: "central", label: "Central de operações", icon: "central" },
   { id: "pessoas", label: "Pessoas", icon: "pessoas" },
-  { id: "propostas", label: "Propostas", icon: "propostas" },
   { id: "operacao", label: "Operações", icon: "operacao" },
   { id: "receita", label: "Receita", icon: "receita" },
+  { id: "propostas", label: "Propostas", icon: "propostas" },
   { id: "ativos", label: "Equipamentos", icon: "ativos" },
   { id: "assistente", label: "Assistente", icon: "ia" },
 ];
@@ -39,14 +39,14 @@ export function DemoV2() {
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[70%] bg-[radial-gradient(120%_80%_at_80%_0%,rgba(255,255,255,.14),transparent_60%)]" />
       <div className="relative mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-32">
         <SectionHead
-          n="03"
+          n="04"
           label="Demonstração"
           title={
             <span id="demonstracao-title">
               Uma nova <Accent>perspectiva</Accent> sobre a gestão.
             </span>
           }
-          lead="Explore uma demonstração interativa do SLOG ONE e conheça as possibilidades de integração entre os diferentes departamentos da empresa."
+          lead="Explore uma demonstração interativa do SLOG ONE. As áreas seguem a ordem das etapas: pessoas e operação primeiro, propostas e recursos depois."
         />
 
         <div className="theme-light v3-window mt-14 overflow-hidden rounded-[24px] bg-background text-foreground">
@@ -98,7 +98,17 @@ export function DemoV2() {
             <div id="v2-demo-panel" role="tabpanel" aria-labelledby={`v2tab-${tab}`} key={tab} className="v2-panel-in min-w-0 p-4 md:p-6">
               {tab === "central" && <DashboardV2 />}
               {tab === "pessoas" && <People />}
-              {tab === "propostas" && <Commercial />}
+              {tab === "propostas" && (
+                <>
+                  <p className="mb-5 flex max-w-[72ch] items-start gap-3 rounded-[14px] border border-line bg-surface p-4 text-sm leading-relaxed text-muted">
+                    <span aria-hidden className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff6000]" />
+                    <span>
+                      <strong className="font-medium text-foreground">Etapa 4.</strong> A SLOG CLEAN já tem Forms e um app de propostas em uso. O SLOG ONE se conecta a eles: a proposta aceita vira OS e equipe sem redigitação. O gerador abaixo mostra a lógica de preço, não substitui o que existe.
+                    </span>
+                  </p>
+                  <Commercial />
+                </>
+              )}
               {tab === "operacao" && <Operations />}
               {tab === "receita" && <Revenue />}
               {tab === "ativos" && <Assets />}

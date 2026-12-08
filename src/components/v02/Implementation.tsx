@@ -8,7 +8,7 @@ import { openDemoTab, type DemoTab } from "@/lib/scrollTo";
 
 /* ============================================================
    05 · IMPLEMENTAÇÃO
-   Quatro etapas, sem prazos nem valores. A seleção de uma etapa mostra
+   Seis etapas na ordem combinada em 08/12 (Equipe primeiro), sem prazos nem valores. A seleção de uma etapa mostra
    as frentes, o critério de conclusão e o que já pode ser visto na
    demonstração. Sequência proposta, a confirmar após a imersão.
    ============================================================ */
@@ -18,42 +18,62 @@ type Stage = { n: string; name: string; summary: string; items: Item[]; done: st
 const STAGES: Stage[] = [
   {
     n: "01",
-    name: "Fundação operacional",
-    summary: "O ciclo central do negócio em uma única plataforma, da demanda ao relatório.",
+    name: "Equipe",
+    summary: "Quem embarca, com que critério e com tudo válido. A base de dados certa desde o primeiro dia.",
     items: [
-      { name: "Pessoas e escala", tab: "pessoas" },
-      { name: "Propostas", tab: "propostas" },
-      { name: "Operações e ordens de serviço", tab: "operacao" },
-      { name: "Relatórios", tab: "operacao" },
-      { name: "Treinamentos", tab: "pessoas" },
-      { name: "Conferência de receita", tab: "receita" },
+      { name: "Escala e fila operacional por ciclos", tab: "pessoas" },
+      { name: "Validade de NR, ASO e certificados", tab: "pessoas" },
+      { name: "Convocação por WhatsApp · SIM ou NÃO" },
+      { name: "Número de proposta e de OS gerados uma única vez" },
+      { name: "Login pela conta da empresa e registro de alterações" },
     ],
-    done: "Uma operação piloto percorrida da demanda ao relatório, com as regras aprovadas pela SLOG CLEAN.",
-    shot: 2,
+    done: "Uma convocação real feita pelo sistema, com fila, validade e resposta registradas, e nenhum número duplicado.",
+    shot: 1,
   },
   {
     n: "02",
-    name: "Recursos e ativos",
-    summary: "Equipamentos e materiais com identificação, histórico e manutenção programada.",
-    items: [{ name: "Identificação e inventário", tab: "ativos" }, { name: "Manutenção preventiva", tab: "ativos" }, { name: "Estoque mínimo" }, { name: "Compras e consumo por operação" }],
-    done: "Saída, retorno e manutenção rastreados. Integração com o sistema de compras conforme viabilidade.",
-    shot: 3,
+    name: "Operação diária",
+    summary: "O RDO no celular, no modelo que a SLOG CLEAN já usa, mesmo sem sinal a bordo.",
+    items: [
+      { name: "RDO offline com sincronização", tab: "operacao" },
+      { name: "Fotos e evidências por tanque", tab: "operacao" },
+      { name: "Curva S por tanque" },
+      { name: "Aceite de campo e certificado de limpeza" },
+    ],
+    done: "Uma operação inteira registrada no RDO, sem perda de dados em período sem sinal.",
+    shot: 2,
   },
   {
     n: "03",
-    name: "Desempenho do negócio",
-    summary: "Receita, custos e margem acompanhados por operação, com base em dados conciliados.",
-    items: [{ name: "Medição avançada", tab: "receita" }, { name: "Custos e margem" }, { name: "Rotinas administrativas" }, { name: "Documentação para auditoria" }],
-    done: "Custos conciliados com fonte autorizada e validados pelas áreas financeira e de QHSE.",
-    shot: 0,
+    name: "Medição",
+    summary: "Do RDO ao boletim de medição, conferindo o executado com o contratado.",
+    items: [{ name: "Conferência de receita", tab: "receita" }, { name: "Boletim de medição e prazos" }, { name: "Relatório técnico" }],
+    done: "Um boletim de medição montado a partir dos RDOs e validado pela gerência.",
+    shot: 3,
   },
   {
     n: "04",
-    name: "Inteligência avançada",
-    summary: "Consulta, automação e integração sobre uma base de dados já estruturada.",
-    items: [{ name: "Assistente de consulta", tab: "assistente" }, { name: "Automações" }, { name: "Integrações" }],
+    name: "Propostas",
+    summary: "O Forms e o app de propostas conectados à OS, sem redigitação.",
+    items: [{ name: "Integração com o Forms e o app atual", tab: "propostas" }, { name: "Tabelas por cliente e modalidade", tab: "propostas" }, { name: "Histórico e versões" }],
+    done: "Uma proposta aceita vira OS e equipe sem ninguém copiar dados.",
+    shot: 0,
+  },
+  {
+    n: "05",
+    name: "Recursos",
+    summary: "Equipamentos e materiais com identificação, uso e manutenção.",
+    items: [{ name: "Equipamentos e manutenção", tab: "ativos" }, { name: "Estoque mínimo e consumo por operação" }, { name: "Custos e margem" }],
+    done: "Saída, retorno e manutenção rastreados. Custos conciliados com fonte autorizada.",
+    shot: 3,
+  },
+  {
+    n: "06",
+    name: "Inteligência",
+    summary: "Consulta e automação sobre uma base que já está organizada.",
+    items: [{ name: "Assistente de consulta", tab: "assistente" }, { name: "Automações e integrações" }],
     done: "Respostas rastreáveis e revisão por responsáveis. Nenhuma ação crítica é executada de forma autônoma.",
-    shot: 1,
+    shot: 0,
   },
 ];
 
@@ -74,19 +94,19 @@ export function Implementation() {
     <section id="implementacao" aria-labelledby="implementacao-title" className="theme-white bg-background text-foreground">
       <div className="mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-32">
         <SectionHead
-          n="05"
+          n="06"
           size="xl"
           label="Implementação"
           title={
             <span id="implementacao-title">
-              Uma evolução <Accent>estruturada</Accent> do negócio.
+              Uma etapa de <Accent>cada vez</Accent>, começando pela equipe.
             </span>
           }
-          lead="Uma implementação modular, orientada pelas prioridades da SLOG CLEAN, permitindo evolução progressiva, validação operacional e geração de valor desde os primeiros ciclos."
+          lead="A ordem saiu da conversa com o time: primeiro a equipe, depois o dia a dia da operação, a medição e as propostas. Cada etapa entrega algo em uso antes da próxima começar."
         />
 
         {/* trilho das etapas */}
-        <div role="tablist" aria-label="Etapas de implementação" onKeyDown={onKey} className="mt-14 grid grid-cols-2 gap-x-3 gap-y-6 lg:grid-cols-4">
+        <div role="tablist" aria-label="Etapas de implementação" onKeyDown={onKey} className="mt-14 grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 lg:grid-cols-6">
           {STAGES.map((st, i) => {
             const on = i === sel;
             return (
@@ -142,7 +162,7 @@ export function Implementation() {
                       Ver<span className="hidden sm:inline"> na demonstração</span> <span aria-hidden>↗</span>
                     </button>
                   ) : (
-                    <span className="v2-mono shrink-0 px-3 text-[11px] text-muted"><span className="hidden sm:inline">A detalhar na imersão</span><span className="sm:hidden">Na imersão</span></span>
+                    <span className="v2-mono shrink-0 px-3 text-[11px] text-muted"><span className="hidden sm:inline">A detalhar com o time</span><span className="sm:hidden">A detalhar</span></span>
                   )}
                 </li>
               ))}
@@ -164,7 +184,7 @@ export function Implementation() {
           </figure>
         </div>
 
-        <p className="mt-6 max-w-[72ch] text-sm leading-relaxed text-muted">Sequência proposta, a confirmar após a imersão. Prazos e investimentos fazem parte da proposta de implementação.</p>
+        <p className="mt-6 max-w-[72ch] text-sm leading-relaxed text-muted">Sequência a validar com o time de operações. As planilhas seguem como base nas primeiras etapas. Prazos e investimentos fazem parte da proposta de implementação.</p>
       </div>
     </section>
   );
