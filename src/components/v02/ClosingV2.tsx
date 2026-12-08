@@ -53,7 +53,33 @@ export function ClosingV2() {
           ))}
         </ol>
 
-        <div className="mt-14 flex flex-col gap-5 rounded-[24px] border border-white/15 bg-white/[0.06] p-6 backdrop-blur-md md:flex-row md:items-center md:justify-between md:p-8">
+        <a
+          id="proposta-comercial"
+          href="/condicao-comercial"
+          className="group mt-14 grid overflow-hidden rounded-[24px] bg-[#082c9c] text-white shadow-[0_30px_60px_-34px_rgba(0,0,0,.8)] transition-transform duration-300 hover:-translate-y-1 md:grid-cols-[1fr_auto]"
+        >
+          <span className="flex flex-col gap-3 p-6 md:p-9">
+            <span className="v2-mono flex items-center gap-2 text-[11px] text-white/70">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#ff6000]" />
+              Proposta comercial · acesso com senha
+            </span>
+            <span className="text-[clamp(1.8rem,3.6vw,3rem)] font-light leading-[1.02] tracking-[-0.04em]">
+              Condição comercial para <em className="v2-accent">fechar</em>.
+            </span>
+            <span className="max-w-[52ch] leading-relaxed text-white/75">Investimento da primeira etapa, formas de pagamento, gestão mensal e aceite assinado na tela.</span>
+          </span>
+          <span className="flex items-center gap-4 border-t border-white/15 p-6 md:border-l md:border-t-0 md:px-10">
+            <span aria-hidden className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-[#082c9c] transition-colors group-hover:bg-[#ff6000] group-hover:text-white">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="4.5" y="10.5" width="15" height="10" rx="2.5" />
+                <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+              </svg>
+            </span>
+            <span className="text-base font-medium">Acessar condição comercial</span>
+          </span>
+        </a>
+
+        <div className="mt-4 flex flex-col gap-5 rounded-[24px] border border-white/15 bg-white/[0.06] p-6 backdrop-blur-md md:flex-row md:items-center md:justify-between md:p-8">
           <div>
             <p className="text-2xl font-light tracking-[-0.02em]">Registro da reunião</p>
             <p className="mt-1 text-sm text-white/65" aria-live="polite">
