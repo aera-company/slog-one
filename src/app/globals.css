@@ -669,3 +669,17 @@ dialog::backdrop {
 .v3-live {
   animation: v3-pulse 2.4s ease-out infinite;
 }
+
+/* Condição especial: aproximação lenta do packshot */
+@layer components {
+  .v3-kenburns {
+    animation: v3-kenburns 18s ease-out both;
+  }
+  @keyframes v3-kenburns {
+    from { transform: scale(1.12); }
+    to { transform: scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .v3-kenburns { animation: none; }
+  }
+}

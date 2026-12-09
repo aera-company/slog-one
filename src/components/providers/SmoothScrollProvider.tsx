@@ -29,6 +29,13 @@ export function SmoothScrollProvider({ children }: Props) {
     lenisRef.current = lenis;
     (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
 
+    // O html tem altura fixa (h-full), então o Lenis não percebe sozinho quando
+    // a página cresce (ex.: troca de tela sem recarregar, como na condição
+    // comercial depois da senha). Observa o corpo e recalcula o limite.
+    const ro = new ResizeObserver(() => lenis.resize());
+    ro.observe(document.body);
+    for (const el of Array.from(document.body.children)) ro.observe(el);
+
     let rafId = 0;
     const raf = (time: number) => {
       lenis.raf(time);
@@ -38,6 +45,7 @@ export function SmoothScrollProvider({ children }: Props) {
 
     return () => {
       cancelAnimationFrame(rafId);
+      ro.disconnect();
       lenis.destroy();
       lenisRef.current = null;
       delete (window as unknown as { __lenis?: Lenis }).__lenis;
