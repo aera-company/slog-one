@@ -106,8 +106,6 @@ export const INITIAL_DISCOVERY: Record<string, { status: "pendente" | "em_discus
   "PES-06": { status: "em_discussao", notes: "Convocação com resposta SIM ou NÃO." },
   "DIR-01": { status: "em_discussao", notes: "Prioridade inicial: equipe." },
   "DIR-03": { status: "em_discussao", notes: "Google Workspace, Apps Script e painel em Lovable." },
-  "OPS-05": { status: "em_discussao", notes: "Mapeamento do Anderson: certificado de limpeza gerado por Apps Script; relatório técnico em Word." },
-  "QHS-03": { status: "em_discussao", notes: "Mapeamento do Anderson: a IA não autoriza PT/PET nem libera espaço confinado." },
 };
 
 export const INITIAL_DATAROOM: Record<string, { status: "a_solicitar" | "solicitado" | "recebido" | "em_analise" | "nao_aplicavel"; notes?: string }> = {
@@ -120,14 +118,14 @@ export const INITIAL_DATAROOM: Record<string, { status: "a_solicitar" | "solicit
 };
 
 export const DISCOVERY_STATUS = [
-  { id: "pendente", label: "A validar" },
-  { id: "em_discussao", label: "Informado pela equipe" },
-  { id: "validado", label: "Confirmado" },
+  { id: "pendente", label: "Pendente" },
+  { id: "em_discussao", label: "Em discussão" },
+  { id: "validado", label: "Validado" },
   { id: "nao_aplicavel", label: "Não aplicável" },
 ] as const;
 
 export const DATAROOM_STATUS = [
-  { id: "a_solicitar", label: "Material pendente" },
+  { id: "a_solicitar", label: "A solicitar" },
   { id: "solicitado", label: "Solicitado" },
   { id: "recebido", label: "Recebido" },
   { id: "em_analise", label: "Em análise" },

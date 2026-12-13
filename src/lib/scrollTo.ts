@@ -15,5 +15,5 @@ export const DEMO_TAB_EVENT = "slog:demo-tab";
 /** Abre uma aba da demonstração a partir de qualquer ponto da página. */
 export function openDemoTab(tab: DemoTab) {
   window.dispatchEvent(new CustomEvent<DemoTab>(DEMO_TAB_EVENT, { detail: tab }));
-  scrollToId(document.getElementById("operacao") ? "operacao" : "demonstracao");
+  scrollToId("demonstracao");
 }

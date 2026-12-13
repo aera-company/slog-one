@@ -683,17 +683,3 @@ dialog::backdrop {
     .v3-kenburns { animation: none; }
   }
 }
-
-/* Executive edition: fluxo na ligação ativa do diagrama da solução */
-@layer components {
-  .v4-flow {
-    stroke-dasharray: 7 7;
-    animation: v4-flow 0.9s linear infinite;
-  }
-  @keyframes v4-flow {
-    to { stroke-dashoffset: -14; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .v4-flow { animation: none; stroke-dasharray: none; }
-  }
-}

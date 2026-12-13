@@ -2,17 +2,18 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { openDiscovery } from "@/components/v02/Immersion";
 
-/* Barra de navegação (Executive Edition): seis capítulos e um acesso
-   discreto ao Project Discovery. Fica fora de cena nas seções imersivas
-   (data-v2-immersive) e aparece no restante. */
+/* Barra de navegação da V02. Fica fora de cena na hero e na animação
+   assinatura (seções marcadas com data-v2-immersive) e aparece no restante. */
 const LINKS = [
-  { id: "desafio", label: "Desafio" },
-  { id: "solucao", label: "Solução" },
-  { id: "operacao", label: "Operação" },
-  { id: "roadmap", label: "Roadmap" },
-  { id: "proximos-passos", label: "Próximos passos" },
+  { id: "oportunidades", label: "Oportunidades" },
+  { id: "sistema", label: "Sistema" },
+  { id: "integridade", label: "Integridade" },
+  { id: "demonstracao", label: "Demonstração" },
+  { id: "simulacao", label: "Simulação" },
+  { id: "implementacao", label: "Implementação" },
+  { id: "imersao", label: "Imersão" },
+  { id: "encerramento", label: "Encerramento" },
 ];
 
 export function V2Header() {
@@ -79,9 +80,6 @@ export function V2Header() {
                 </a>
               );
             })}
-            <button type="button" onClick={openDiscovery} className="v2-mono ml-3 flex h-9 items-center rounded-full border border-[rgba(22,27,34,.2)] px-3 text-[11px] text-[#636b75] transition-colors hover:bg-[#161b22] hover:text-white">
-              Project Discovery
-            </button>
           </nav>
 
           <button
@@ -110,18 +108,6 @@ export function V2Header() {
                   </a>
                 </li>
               ))}
-              <li>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOpen(false);
-                    openDiscovery();
-                  }}
-                  className="v2-mono flex min-h-12 w-full items-center text-[12px] text-[#636b75]"
-                >
-                  Project Discovery
-                </button>
-              </li>
             </ul>
           </nav>
         )}

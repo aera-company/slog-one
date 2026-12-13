@@ -4,42 +4,52 @@ import { MeetingSessionProvider } from "@/components/meeting/MeetingSessionProvi
 import { PrintSummary } from "@/components/meeting/PrintSummary";
 import { V2Header } from "@/components/v02/V2Header";
 import { HeroFilm } from "@/components/v02/HeroFilm";
-import { Challenge } from "@/components/v02/Challenge";
-import { Solution } from "@/components/v02/Solution";
-import { Journey } from "@/components/v02/Journey";
-import { Roadmap } from "@/components/v02/Roadmap";
+import { Opportunities } from "@/components/v02/Opportunities";
+import { Signature } from "@/components/v02/Signature";
+import { SystemV2 } from "@/components/v02/SystemV2";
+import { Integrity } from "@/components/v02/Integrity";
+import { DemoV2 } from "@/components/v02/DemoV2";
+import { Simulation } from "@/components/v02/Simulation";
+import { Implementation } from "@/components/v02/Implementation";
+import { Immersion } from "@/components/v02/Immersion";
 import { ClosingV2 } from "@/components/v02/ClosingV2";
-import { DiscoveryDrawer } from "@/components/v02/Immersion";
-import { FilmModal } from "@/components/v02/FilmModal";
+import { CreativeBreak01 } from "@/components/v02/CreativeBreak01";
+import { CreativeBreak02 } from "@/components/v02/CreativeBreak02";
 
 const serif = Instrument_Serif({ variable: "--font-accent", subsets: ["latin"], weight: "400", style: ["italic"] });
 
 export const metadata: Metadata = { title: "SLOG ONE · SLOG CLEAN SERVICES × AERA" };
 
-/* SLOG ONE · EXECUTIVE EDITION (13/12/2026)
-   Seis capítulos, cada um responde uma pergunta: o que é, qual o
-   problema, como conecta, como é a jornada, o que entra em cada fase,
-   como começamos. Discovery em área secundária (Project Discovery) e
-   filme MEET ONE em player. Versão anterior na tag v04-pre-executive.
-   A V01 segue em "/v01". */
+/* SLOG ONE V4 (08/12) · conteúdo alinhado à reunião com o time, ao PDF de
+   processos e à leitura das planilhas: etapas com Equipe primeiro, bloco de
+   integridade, simulação com fila e WhatsApp. Visual da V3 preservado.
+   V3 · Creative Director's Cut (sobre a arquitetura da V02).
+   Ritmo cromático SLOG CLEAN, dois creative breaks e demonstrações refinadas.
+   Base: Soft Industrial Intelligence.
+   Hero em filme, oportunidades, animação assinatura, sistema, demonstração,
+   simulação, implementação, imersão e encerramento. A V01 segue em "/v01". */
 export default function V02() {
   return (
     <MeetingSessionProvider>
       <div className={`v2 ${serif.variable}`}>
-        <a href="#desafio" className="sr-only z-50 rounded-full bg-white px-4 py-2 text-[#202221] focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+        <a href="#oportunidades" className="sr-only z-50 rounded-full bg-white px-4 py-2 text-[#202221] focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
           Pular para o conteúdo
         </a>
         <V2Header />
         <main>
           <HeroFilm />
-          <Challenge />
-          <Solution />
-          <Journey />
-          <Roadmap />
+          <Opportunities />
+          <CreativeBreak01 />
+          <Signature />
+          <SystemV2 />
+          <Integrity />
+          <DemoV2 />
+          <Simulation />
+          <CreativeBreak02 />
+          <Implementation />
+          <Immersion />
           <ClosingV2 />
         </main>
-        <FilmModal />
-        <DiscoveryDrawer />
       </div>
       <PrintSummary />
     </MeetingSessionProvider>
