@@ -14,14 +14,6 @@ import type { CommercialTerms } from "@/server/commercial";
    (à vista, nesta semana, com kit bonificado) fica numa tela própria.
    Valores vêm do servidor (variáveis de ambiente).
    ============================================================ */
-const SCOPE = [
-  { t: "Escala e fila operacional", d: "Quem está onde, quem embarca primeiro pela regra de ciclos e folgas." },
-  { t: "Validade de NR, ASO e certificados", d: "Aviso antes de vencer e bloqueio de quem está com documento vencido." },
-  { t: "Convocação por WhatsApp", d: "Mensagem de embarque com resposta SIM ou NÃO, de volta para a escala." },
-  { t: "Um número, uma vez", d: "Proposta e OS numeradas num só ponto, cadastro único de clientes e embarcações." },
-  { t: "Acesso e rastreabilidade", d: "Login pela conta da empresa, perfis por função e registro de alterações." },
-];
-
 const INCLUDED = ["Discovery e validação com o time", "UX/UI e desenvolvimento", "Homologação e orientação de uso", "Gestão mensal: suporte, correções e evolução dentro da capacidade pactuada"];
 const NOT_INCLUDED = ["Etapas seguintes do roadmap, orçadas à parte", "Integrações e migrações não acordadas", "Licenças, infraestrutura e consumo extraordinário"];
 
@@ -45,38 +37,13 @@ export function CommercialOffer({ terms }: { terms: CommercialTerms }) {
             Vamos começar pela <em className="v2-accent">equipe</em>.
           </h1>
           <p className="mt-8 max-w-[52ch] text-lg leading-relaxed text-white/80">Implantação da primeira etapa do SLOG ONE, seguida de gestão mensal e evolução por etapas.</p>
-          <div className="mt-14 grid max-w-[880px] gap-px overflow-hidden rounded-[22px] border border-white/20 bg-white/20 sm:grid-cols-3">
-            <Stat k="Entrada" v={brl(parcel)} />
-            <Stat k="Na contra-entrega" v={brl(parcel)} />
-            <Stat k="Gestão mensal" v={brl(terms.monthly)} />
-          </div>
         </div>
-      </section>
-
-      {/* escopo */}
-      <section className="mx-auto max-w-[1200px] px-5 py-20 md:px-10 md:py-28">
-        <p className="v2-mono text-xs text-[#5b6470]">01 · O que entra na primeira etapa</p>
-        <h2 className="mt-4 max-w-[18ch] text-[clamp(2rem,4.4vw,3.6rem)] font-light leading-[1.02] tracking-[-0.04em]">
-          Equipe certa, no embarque certo, com tudo <em className="v2-accent">válido</em>.
-        </h2>
-        <ol className="mt-12 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-          {SCOPE.map((s, i) => (
-            <li key={s.t} className="rounded-[20px] border border-[#d5d9de] bg-white p-6">
-              <span className="v2-mono text-[11px] text-[#ff6000]">{String(i + 1).padStart(2, "0")}</span>
-              <p className="mt-3 text-lg leading-snug tracking-[-0.015em]">{s.t}</p>
-              <p className="mt-2 text-sm leading-relaxed text-[#5b6470]">{s.d}</p>
-            </li>
-          ))}
-          <li className="flex flex-col justify-end rounded-[20px] bg-[#161b22] p-6 text-white">
-            <p className="text-sm leading-relaxed text-white/75">Na primeira etapa, as planilhas, o Forms e o app de propostas continuam como base. O SLOG ONE conecta e organiza o que já existe.</p>
-          </li>
-        </ol>
       </section>
 
       {/* investimento */}
       <section className="bg-white">
         <div className="mx-auto max-w-[1200px] px-5 py-20 md:px-10 md:py-28">
-          <p className="v2-mono text-xs text-[#5b6470]">02 · Investimento</p>
+          <p className="v2-mono text-xs text-[#5b6470]">Investimento</p>
           <h2 className="mt-4 max-w-[18ch] text-[clamp(2rem,4.4vw,3.6rem)] font-light leading-[1.02] tracking-[-0.04em]">
             Implantação em duas <em className="v2-accent">etapas</em> de pagamento.
           </h2>
@@ -111,30 +78,17 @@ export function CommercialOffer({ terms }: { terms: CommercialTerms }) {
           </div>
           <p className="mt-4 text-sm text-[#5b6470]">Valores em reais, impostos inclusos. Implantação e gestão mensal são remunerações distintas.</p>
 
-          {/* chamada para a condição especial */}
+          {/* condição especial: só um convite, sem valor à mostra */}
           <Link
             href="/condicao-comercial/especial"
-            className="group relative mt-10 grid overflow-hidden rounded-[28px] bg-[#ff6000] text-white shadow-[0_40px_70px_-40px_rgba(255,96,0,.9)] transition-transform duration-300 hover:-translate-y-1 md:grid-cols-[1.1fr_1fr]"
+            className="group mt-8 inline-flex items-center gap-3 rounded-full border border-[#ff6000]/40 bg-[#ff6000]/[0.06] py-2 pl-3 pr-5 text-sm text-[#161b22] transition-colors hover:bg-[#ff6000] hover:text-white"
           >
-            <span className="relative z-10 flex flex-col gap-4 p-7 md:p-10">
-              <span className="v2-mono flex items-center gap-2 text-[11px] text-white/85">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-70" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
-                </span>
-                Condição especial · fechando esta semana
-              </span>
-              <span className="text-[clamp(2rem,4.6vw,3.8rem)] font-light leading-[0.98] tracking-[-0.045em]">
-                À vista, com o kit de marketing <em className="v2-accent">bonificado</em>.
-              </span>
-              <span className="mt-2 inline-flex items-center gap-3 self-start rounded-full bg-white px-6 py-3 text-base font-medium text-[#161b22] transition-colors group-hover:bg-[#161b22] group-hover:text-white">
-                Ver a condição especial <span aria-hidden>→</span>
-              </span>
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#ff6000] opacity-60 group-hover:bg-white" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#ff6000] group-hover:bg-white" />
             </span>
-            <span className="relative min-h-[220px]">
-              <Image src="/media/commercial-kit/kit-packshot.webp" alt="" fill sizes="(min-width: 768px) 560px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
-              <span aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#ff6000] via-[#ff6000]/10 to-transparent md:via-[#ff6000]/0" />
-            </span>
+            Fechando esta semana? <span className="font-medium">Ver implantação à vista</span>
+            <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
           </Link>
 
           <div className="mt-14 grid gap-4 md:grid-cols-2">
@@ -174,15 +128,6 @@ export function Footer() {
       </div>
       <p className="v2-mono text-[11px] text-white/55">Proposta comercial · dezembro de 2026 · página restrita, não indexada</p>
     </footer>
-  );
-}
-
-function Stat({ k, v }: { k: string; v: string }) {
-  return (
-    <div className="bg-[#082c9c] p-5 md:p-6">
-      <p className="v2-mono text-[11px] text-white/65">{k}</p>
-      <p className="mt-2 text-[clamp(1.4rem,2.6vw,2rem)] font-light tracking-[-0.03em]">{v}</p>
-    </div>
   );
 }
 
