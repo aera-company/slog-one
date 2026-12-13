@@ -90,8 +90,8 @@ export function Discovery({ fixedDept }: { fixedDept?: string } = {}) {
           <div className="flex flex-col gap-3 rounded-lg border border-line bg-surface p-5 lg:col-span-7">
             <span className="label-mono text-muted">Resumo de pendências</span>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <Summary n={overall.byStatus.pendente ?? 0} label="Pendentes" />
-              <Summary n={pend.inDiscussion.length} label="Em discussão" />
+              <Summary n={overall.byStatus.pendente ?? 0} label="A validar" />
+              <Summary n={pend.inDiscussion.length} label="Informados pela equipe" />
               <Summary n={pend.highPending.length} label="Alta prioridade abertas" tone={pend.highPending.length ? "alert" : undefined} />
               <Summary n={pend.withNextStep.length} label="Com próximo passo" />
             </div>

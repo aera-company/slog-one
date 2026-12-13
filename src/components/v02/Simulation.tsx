@@ -40,9 +40,13 @@ function queueStats(index: number) {
   return { worked, restLeft: Math.max(0, 6 - Math.round(worked / 3)), offDays: Math.max(2, 12 - worked) };
 }
 
-export function Simulation() {
-  const [step, setStep] = useState(0);
-  const [log, setLog] = useState<Entry[]>([FIRST]);
+const OS_ENTRY: Entry = { text: `OS ${DEMAND.os} gerada e ligada à proposta ${DEMAND.proposal}. O número é reservado uma única vez: se outro pedido chegar no mesmo minuto, recebe o seguinte.`, source: "Planilha de operações" };
+
+/** embedded: só o fluxo, sem cabeçalho de seção (usado na jornada). startAt: etapa inicial. */
+export function Simulation({ embedded = false, startAt = 0 }: { embedded?: boolean; startAt?: number } = {}) {
+  const initialLog = startAt >= 1 ? [FIRST, OS_ENTRY] : [FIRST];
+  const [step, setStep] = useState(startAt);
+  const [log, setLog] = useState<Entry[]>(initialLog);
   const [responses, setResponses] = useState<Record<string, "aguardando" | "sim" | "nao">>({});
   const [backupIncluded, setBackupIncluded] = useState(false);
   const logRef = useRef<HTMLOListElement | null>(null);
@@ -72,7 +76,7 @@ export function Simulation() {
   const waiting = Object.values(responses).length > 0 && Object.values(responses).every((r) => r === "aguardando");
 
   const openOs = () => {
-    add({ text: `OS ${DEMAND.os} gerada e ligada à proposta ${DEMAND.proposal}. O número é reservado uma única vez: se outro pedido chegar no mesmo minuto, recebe o seguinte.`, source: "Planilha de operações" });
+    add(OS_ENTRY);
     setStep(1);
   };
   const consult = () => {
@@ -108,41 +112,18 @@ export function Simulation() {
     setStep(4);
   };
   const reset = () => {
-    setStep(0);
+    setStep(startAt);
     setResponses({});
     setBackupIncluded(false);
-    setLog([FIRST]);
+    setLog(initialLog);
   };
 
   const shot = HERO_FILM.shots[1];
 
-  return (
-    <section id="simulacao" aria-labelledby="simulacao-title" className="theme-white bg-background text-foreground">
-      <div className="mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-32">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-          <SectionHead
-            className="lg:col-span-7"
-            n="05"
-            label="Simulação · sábado à noite"
-            title={
-              <span id="simulacao-title">
-                Da proposta aceita à equipe <Accent>confirmada</Accent>.
-              </span>
-            }
-            lead="O caminho que hoje passa pelo Forms, pela planilha de operações, pela fila e por ligações, feito em um fluxo só. Cada passo deixa registro, e a decisão continua com o time."
-          />
-          <figure className="relative aspect-[16/7] overflow-hidden rounded-[20px] lg:col-span-5">
-            <Image src={shot.still} alt="" fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" style={{ objectPosition: "60% 40%" }} />
-            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#161b22] via-[#161b22]/55 to-[#161b22]/5" />
-            <figcaption className="absolute inset-x-0 bottom-0 p-5 text-[15px] leading-snug text-white">
-              {DEMAND.text}
-              <span className="v2-mono mt-1 block text-[11px] text-white/60">Imagem ilustrativa · cenário fictício</span>
-            </figcaption>
-          </figure>
-        </div>
-
+  const flow = (
+    <>
         {/* trilho de etapas */}
-        <ol className="mt-12 grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-3 lg:grid-cols-5" aria-label="Etapas da simulação">
+        <ol className={`${embedded ? "" : "mt-12 "}grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-3 lg:grid-cols-5`} aria-label="Etapas da simulação">
           {STEPS.map((s, i) => (
             <li key={s} aria-current={i === step ? "step" : undefined} className="flex flex-col gap-2">
               <span className="relative block h-px w-full bg-line-strong">
@@ -317,6 +298,37 @@ export function Simulation() {
             <p className="border-t border-line px-5 py-4 text-xs leading-relaxed text-muted">Nenhuma mensagem é enviada e nenhum dado sai deste navegador. Cada linha do registro informa de onde veio a informação.</p>
           </aside>
         </div>
+    </>
+  );
+
+  if (embedded) return flow;
+
+  return (
+    <section id="simulacao" aria-labelledby="simulacao-title" className="theme-white bg-background text-foreground">
+      <div className="mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-32">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+          <SectionHead
+            className="lg:col-span-7"
+            n="05"
+            label="Simulação · sábado à noite"
+            title={
+              <span id="simulacao-title">
+                Da proposta aceita à equipe <Accent>confirmada</Accent>.
+              </span>
+            }
+            lead="O caminho que hoje passa pelo Forms, pela planilha de operações, pela fila e por ligações, feito em um fluxo só. Cada passo deixa registro, e a decisão continua com o time."
+          />
+          <figure className="relative aspect-[16/7] overflow-hidden rounded-[20px] lg:col-span-5">
+            <Image src={shot.still} alt="" fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" style={{ objectPosition: "60% 40%" }} />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#161b22] via-[#161b22]/55 to-[#161b22]/5" />
+            <figcaption className="absolute inset-x-0 bottom-0 p-5 text-[15px] leading-snug text-white">
+              {DEMAND.text}
+              <span className="v2-mono mt-1 block text-[11px] text-white/60">Imagem ilustrativa · cenário fictício</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        {flow}
       </div>
     </section>
   );

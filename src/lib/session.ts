@@ -223,13 +223,13 @@ export function dataroomProgress(session: MeetingSession): Progress {
 /* ---------- exportação ---------- */
 
 const DISCOVERY_LABEL: Record<DiscoveryStatus, string> = {
-  pendente: "Pendente",
-  em_discussao: "Em discussão",
-  validado: "Validado",
+  pendente: "A validar",
+  em_discussao: "Informado pela equipe",
+  validado: "Confirmado",
   nao_aplicavel: "Não aplicável",
 };
 const DATAROOM_LABEL: Record<DataRoomStatus, string> = {
-  a_solicitar: "A solicitar",
+  a_solicitar: "Material pendente",
   solicitado: "Solicitado",
   recebido: "Recebido",
   em_analise: "Em análise",
