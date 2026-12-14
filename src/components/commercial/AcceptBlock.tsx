@@ -86,6 +86,18 @@ export function AcceptBlock({
           <span className="v2-mono block text-[11px] text-white/55">Condição</span>
           {full}
         </p>
+        <a
+          href="/condicao-comercial/proposta"
+          download
+          className="group mt-4 inline-flex min-h-12 items-center gap-3 rounded-full border border-white/25 bg-white/[0.06] py-1.5 pl-1.5 pr-5 text-sm text-white transition-colors hover:bg-white hover:text-[#071426]"
+        >
+          <span aria-hidden className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#071426] transition-colors group-hover:bg-[#ff6000] group-hover:text-white">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" />
+            </svg>
+          </span>
+          Baixar proposta em PDF
+        </a>
       </div>
 
       <div className="lg:col-span-7">
