@@ -12,6 +12,7 @@ import { DemoV2 } from "@/components/v02/DemoV2";
 import { Simulation } from "@/components/v02/Simulation";
 import { Implementation } from "@/components/v02/Implementation";
 import { Immersion } from "@/components/v02/Immersion";
+import { FilmSection } from "@/components/v02/FilmSection";
 import { ClosingV2 } from "@/components/v02/ClosingV2";
 import { CreativeBreak01 } from "@/components/v02/CreativeBreak01";
 import { CreativeBreak02 } from "@/components/v02/CreativeBreak02";
@@ -48,6 +49,7 @@ export default function V02() {
           <CreativeBreak02 />
           <Implementation />
           <Immersion />
+          <FilmSection />
           <ClosingV2 />
         </main>
       </div>

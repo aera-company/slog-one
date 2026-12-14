@@ -13,6 +13,7 @@ const LINKS = [
   { id: "simulacao", label: "Simulação" },
   { id: "implementacao", label: "Implementação" },
   { id: "imersao", label: "Imersão" },
+  { id: "filme", label: "Filme" },
   { id: "encerramento", label: "Encerramento" },
 ];
 
